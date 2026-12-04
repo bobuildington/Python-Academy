@@ -6,7 +6,8 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 
 - Responsive dashboard and 11-module, 44-lesson learning path from beginner through advanced topics.
 - Guided lessons with runnable examples, completion tracking and personal notes.
-- In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/) inside a dedicated Web Worker, keeping the interface responsive while code runs.\n- A 10-second execution limit, worker restart for timed-out programs, and a 200,000-character output cap.
+- In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/) inside a dedicated Web Worker, keeping the interface responsive while code runs.
+- A 10-second execution limit, worker restart for timed-out programs, and a 200,000-character output cap.
 - Searchable reference for built-in functions, common methods and standard-library modules.
 - Expanded knowledge quiz, answer-checked lesson exercises, and a browser-based coding lab with 9 challenges, automated test cases and automatically saved solution drafts;
 - Six guided projects with persistent checklists; the Inventory CSV Checker includes a five-checkpoint interactive course with editable code, Pyodide tests, autosaved drafts and XP rewards.
@@ -76,4 +77,10 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Each checkpoint includes explanations, editable Python code and automated tests using the existing browser Python runtime.
 - Drafts and completed checkpoints save locally and are included in progress backups; passing a checkpoint awards XP.
 - Updated the service-worker cache to v8.
-\n\n### v0.9 — isolated Python execution\n\n- Moved playground, challenge and Inventory CSV Checker execution off the page's main thread into a dedicated Web Worker.\n- Added a 10-second run timeout that terminates and restarts the worker, plus a 200,000-character output cap.\n- Python code is not sent to a server; the browser downloads Pyodide on first use.\n
+
+
+### v0.9 — isolated Python execution
+
+- Moved playground, challenge and Inventory CSV Checker execution off the page's main thread into a dedicated Web Worker.
+- Added a 10-second run timeout that terminates and restarts the worker, plus a 200,000-character output cap.
+- Python code is not sent to a server; the browser downloads Pyodide on first use.
