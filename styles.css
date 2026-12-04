@@ -39,3 +39,6 @@
 .muted-small{font-size:10px;color:var(--muted);line-height:1.6}
 @media(max-width:700px){.coding-layout{grid-template-columns:1fr}.coding-list{grid-template-columns:repeat(2,minmax(0,1fr))}.coding-pick{padding:9px}.coding-work{padding:12px}}
 @media(max-width:390px){.coding-list{grid-template-columns:1fr}}
+
+/* Persistent project milestone tracker */
+.project-overview{margin-bottom:15px}.project-overview-line,.project-progress-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin-bottom:9px}.project-progress-line{margin-top:15px;color:var(--muted)}.project-checklist{display:grid;gap:6px;margin:15px 0}.project-checklist>b{font-size:12px;margin-bottom:3px}.project-check{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--surface2);color:var(--text);padding:9px;font-size:11px;line-height:1.55}.project-check>span:first-child{font-weight:700;color:var(--muted)}.project-check.checked{border-color:var(--green);background:var(--surface2)}.project-check.checked>span:first-child{color:var(--green)}.project-card .btn{margin-top:5px}
