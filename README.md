@@ -2,13 +2,13 @@
 
 A mobile-first, static Python learning application designed for GitHub Pages.
 
-## Features in the first milestone
+## Features
 
-- Responsive dashboard and structured beginner-to-advanced learning path.
+- Responsive dashboard and 11-module, 44-lesson learning path from beginner through advanced topics.
 - Guided lessons with runnable examples, completion tracking and personal notes.
 - In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/).
 - Searchable reference for built-in functions, common methods and standard-library modules.
-- Knowledge-check quiz, project ideas, bookmarks and progress export/import.
+- Expanded knowledge quiz, answer-checked lesson exercises, guided project plans, bookmarks and progress export/import.
 - Local progress storage and a service worker for caching the app shell.
 
 ## Publish with GitHub Pages
@@ -49,8 +49,8 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 
 ## Roadmap
 
-- Expand lessons with deeper explanations, worked examples and guided exercises.
-- Add a richer challenge bank with hints and test cases.
-- Add practical automation tracks: files, spreadsheets, APIs and command-line tools.
-- Add project walkthroughs and portfolio milestones.
+- Add graded coding exercises that run against test cases in the browser.
+- Add deeper project walkthroughs with starter files, checkpoints and final solutions.
+- Add dedicated tracks for web development, data analysis, testing and AI-assisted automation.
+- Expand reference coverage with examples and common pitfalls.
 - Improve offline caching of the Pyodide runtime and selected packages.
