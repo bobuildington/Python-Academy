@@ -52,7 +52,7 @@ self.addEventListener("message", async (event) => {
     "        passed += 1",
     "    except BaseException as error:",
     "        print('FAIL Test ' + str(number) + ': ' + str(error))",
-    "if checks: print('\\\\nACADEMY_TEST_RESULT:' + str(passed) + '/' + str(len(checks)))"
+    "if checks: print('ACADEMY_TEST_RESULT:' + str(passed) + '/' + str(len(checks)))"
   ].join("\n");
   try {
     await pyodide.runPythonAsync(script);
