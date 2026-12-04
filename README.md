@@ -12,7 +12,7 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 - Expanded knowledge quiz, answer-checked lesson exercises, and a browser-based coding lab with 9 challenges, automated test cases and automatically saved solution drafts;
 - Six guided projects with persistent checklists; the Inventory CSV Checker includes a five-checkpoint interactive course with editable code, Pyodide tests, autosaved drafts and XP rewards.
 - Project-course drafts and checkpoint completions are included in progress backups.
-- Local progress storage and a service worker for caching the app shell.
+- Local progress storage and a network-first service worker that refreshes app files while retaining an offline cache. Saved progress is type-checked before use so damaged browser storage cannot silently break startup.
 
 ## Publish with GitHub Pages
 
