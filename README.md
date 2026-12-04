@@ -54,3 +54,9 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Add dedicated tracks for web development, data analysis, testing and AI-assisted automation.
 - Expand reference coverage with examples and common pitfalls.
 - Improve offline caching of the Pyodide runtime and selected packages.
+
+
+### v0.5 cache recovery
+
+- Incremented the service worker cache to `python-academy-v5` so browsers replace the previously cached application script.
+- The updated service worker activates immediately and claims open clients; reload the page once if an older page remains open.
