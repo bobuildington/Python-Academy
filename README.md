@@ -51,7 +51,7 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 
 ## Roadmap
 
-- Add deeper project walkthroughs with starter files, checkpoints and final solutions.
+- Expand interactive walkthroughs to the expense analyzer, file organizer, website monitor and other projects.
 - Add dedicated tracks for web development, data analysis, testing and AI-assisted automation.
 - Expand reference coverage with examples and common pitfalls.
 - Improve offline caching of the Pyodide runtime and selected packages.
