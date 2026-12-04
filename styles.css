@@ -19,3 +19,23 @@
 .project-steps summary{cursor:pointer;font-weight:700;color:var(--blue)}
 .project-steps ol{padding-left:20px;color:var(--muted);line-height:1.8}
 @media(max-width:450px){.practice-row{align-items:stretch}.practice-row .btn{width:100%}}
+
+/* Browser coding challenge lab */
+.coding-layout{display:grid;grid-template-columns:minmax(180px,230px) minmax(0,1fr);gap:14px;align-items:start}
+.coding-list{display:grid;gap:8px}
+.coding-pick{display:grid;gap:5px;text-align:left;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);cursor:pointer}
+.coding-pick span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.coding-pick b{font-size:12px}
+.coding-pick.active{border-color:var(--accent);background:var(--surface2)}
+.coding-work{min-width:0;padding:17px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.coding-title,.coding-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.coding-work h3{margin:12px 0 6px}
+.coding-work>p{font-size:13px;line-height:1.65;color:var(--muted)}
+.coding-editor{width:100%;min-height:230px;margin:8px 0;border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text);padding:13px;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+.editor-label{font-size:11px;font-weight:700;margin-top:16px}
+.coding-results{margin-top:18px}
+.coding-results>b{font-size:12px}
+.coding-passed{color:var(--green)}
+.muted-small{font-size:10px;color:var(--muted);line-height:1.6}
+@media(max-width:700px){.coding-layout{grid-template-columns:1fr}.coding-list{grid-template-columns:repeat(2,minmax(0,1fr))}.coding-pick{padding:9px}.coding-work{padding:12px}}
+@media(max-width:390px){.coding-list{grid-template-columns:1fr}}
