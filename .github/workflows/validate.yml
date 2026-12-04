@@ -3,8 +3,30 @@ name: Validate Python Academy
 on:
   push:
     branches: [main]
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'styles.css'
+      - 'sw.js'
+      - 'python-*.js'
+      - 'manifest.webmanifest'
+      - '.github/workflows/validate.yml'
   pull_request:
+    paths:
+      - 'app.js'
+      - 'index.html'
+      - 'styles.css'
+      - 'sw.js'
+      - 'python-*.js'
+      - 'manifest.webmanifest'
+      - '.github/workflows/validate.yml'
   workflow_dispatch:
+
+# Keep only the newest validation for a branch/PR. Superseded queued or running
+# checks are cancelled instead of accumulating behind newer commits.
+concurrency:
+  group: academy-validation-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -12,6 +34,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
