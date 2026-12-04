@@ -9,7 +9,8 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 - In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/).
 - Searchable reference for built-in functions, common methods and standard-library modules.
 - Expanded knowledge quiz, answer-checked lesson exercises, and a browser-based coding lab with 9 challenges, automated test cases and automatically saved solution drafts;
-- Six guided projects with persistent stage-by-stage checklists, project notes, coding achievements, bookmarks and progress export/import.
+- Six guided projects with persistent checklists; the Inventory CSV Checker includes a five-checkpoint interactive course with editable code, Pyodide tests, autosaved drafts and XP rewards.
+- Project-course drafts and checkpoint completions are included in progress backups.
 - Local progress storage and a service worker for caching the app shell.
 
 ## Publish with GitHub Pages
@@ -67,3 +68,11 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Expanded the coding challenge lab from 5 to 9 practical exercises covering order totals, duplicate SKU detection, sales summaries and text normalization.
 - Challenge editor drafts now save automatically on this device, survive navigation between challenges and are included in progress backups.
 - Resetting a challenge restores and saves its starter code.
+
+
+### v0.8 — interactive project course
+
+- Added five checkpoints for the Inventory CSV Checker: CSV parsing, header validation, quantity validation, duplicate and low-stock analysis, and report generation.
+- Each checkpoint includes explanations, editable Python code and automated tests using the existing browser Python runtime.
+- Drafts and completed checkpoints save locally and are included in progress backups; passing a checkpoint awards XP.
+- Updated the service-worker cache to v8.
