@@ -1,9 +1,9 @@
-const CACHE_NAME = 'python-academy-v8';
+const CACHE_NAME = 'python-academy-v9';
 const APP_FILES = [
   './',
   './index.html',
   './styles.css',
-  './app.js',
+  './app.js',\n  './python-runner.js',\n  './python-worker.js',
   './manifest.webmanifest',
   './assets/icon.svg'
 ];
