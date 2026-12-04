@@ -157,18 +157,19 @@ function inventoryProjectPage(){
 }
 async function runProjectStage(){
  const button=$('#runProjectStage'),out=$('#projectCourseOutput'),stage=inventoryCourse[selectedProjectStage],code=$('#projectEditor').value;
- state.projectCourseDrafts[selectedProjectStage]=code;persist();button.disabled=true;button.textContent='Running tests...';out.textContent='Starting Python and checking this checkpoint...';
+ state.projectCourseDrafts[selectedProjectStage]=code;persist();button.disabled=true;button.textContent='Running tests...';out.textContent='Starting the isolated Python worker...';
  try{
-  const py=await loadPyodide();let output='';
-  py.setStdout({batched:v=>{output+=v+'\n'}});py.setStderr({batched:v=>{output+='[stderr] '+v+'\n'}});
-  const script='source = '+JSON.stringify(code)+'\nnamespace = {}\nexec(compile(source, "<inventory-project>", "exec"), namespace)\nchecks = '+JSON.stringify(stage.tests)+'\npassed = 0\nfor number, check in enumerate(checks, 1):\n    try:\n        exec(check, namespace)\n        print("PASS Test " + str(number))\n        passed += 1\n    except Exception as error:\n        print("FAIL Test " + str(number) + ": " + str(error))\nprint("\nCHECKPOINT_RESULT:" + str(passed) + "/" + str(len(checks)))';
-  await py.runPythonAsync(script);out.textContent=output.trimEnd()||'(No test output.)';
-  if(output.includes('CHECKPOINT_RESULT:'+stage.tests.length+'/'+stage.tests.length)){
+  const result=await window.PythonRunner.run({code,checks:stage.tests,timeoutMs:10000});
+  out.textContent=(result.output||'').trimEnd()||'(No test output.)';
+  const marker='ACADEMY_TEST_RESULT:'+stage.tests.length+'/'+stage.tests.length;
+  if(result.status==='ok'&&result.output.includes(marker)){
    const completed=state.projectCourseDone[1]||[];
    if(!completed.includes(selectedProjectStage)){state.projectCourseDone[1]=[...completed,selectedProjectStage].sort((a,b)=>a-b);state.xp+=20;persist();notify('Checkpoint passed · +20 XP')}
    else notify('All checkpoint tests passed!');
-   render();const result=$('#projectCourseOutput');if(result)result.textContent=output.trimEnd();
-  }else notify('Some tests still need work. Edit your code and retry.');
+   render();
+   const refreshed=$('#projectCourseOutput');if(refreshed)refreshed.textContent=(result.output||'').trimEnd();
+  }else if(result.status==='timeout')notify('Checkpoint stopped at the 10-second time limit.');
+  else notify('Some tests still need work. Edit your code and retry.');
  }catch(e){out.textContent=String(e);notify('Could not run the checkpoint')}
  finally{button.disabled=false;button.textContent='▶ Run checkpoint tests'}
 }
