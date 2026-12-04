@@ -1,0 +1,29 @@
+name: Validate Python Academy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check python-runner.js
+          node --check python-worker.js
+          node --check sw.js
+      - name: Validate application metadata and runtime wiring
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest', 'utf8'))"
+          node -e "const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); const sw=fs.readFileSync('sw.js','utf8'); for (const file of ['python-runner.js','python-worker.js']) if (!html.includes(file) && !sw.includes(file)) throw new Error('Missing runtime file: '+file); if (!sw.includes('python-academy-v9')) throw new Error('Service worker cache version was not bumped');"
