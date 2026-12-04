@@ -55,7 +55,12 @@
   async function run({ code, checks = [], timeoutMs = 10000, onOutput } = {}) {
     if (pending) throw new Error("Python is already running.");
     const id = ++sequence;
-    await readyPromise;
+    try {
+      await readyPromise;
+    } catch {
+      restart();
+      await readyPromise;
+    }
     return new Promise((resolve) => {
       const current = { id, resolve, output: "", onOutput, timer: null };
       pending = current;
