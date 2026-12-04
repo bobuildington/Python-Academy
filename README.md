@@ -83,4 +83,4 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 
 - Moved playground, challenge and Inventory CSV Checker execution off the page's main thread into a dedicated Web Worker.
 - Added a 10-second run timeout that terminates and restarts the worker, plus a 200,000-character output cap.
-- Python code is not sent to a server; the browser downloads Pyodide on first use.
+- Progress imports are size-limited, schema-checked and merged without overwriting existing notes or saved challenge drafts.\n- Python code is not sent to a server; the browser downloads Pyodide on first use.
