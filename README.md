@@ -5,7 +5,7 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 ## Features
 
 - Responsive dashboard and 11-module, 44-lesson learning path from beginner through advanced topics.
-- Guided lessons with runnable examples, completion tracking and personal notes.
+- Guided lessons with examples that can be run directly inside each lesson, completion tracking and personal notes.
 - In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/) inside a dedicated Web Worker, keeping the interface responsive while code runs.
 - A 10-second execution limit, worker restart for timed-out programs, and a 200,000-character output cap.
 - Searchable reference for built-in functions, common methods and standard-library modules.
@@ -77,6 +77,13 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Each checkpoint includes explanations, editable Python code and automated tests using the existing browser Python runtime.
 - Drafts and completed checkpoints save locally and are included in progress backups; passing a checkpoint awards XP.
 - Updated the service-worker cache to v8.
+
+
+### v1.0 — runnable lesson examples
+
+- Added a one-click Run this example control and output console to every guided lesson.
+- Updated the playground explanation to describe the dedicated worker, run timeout, worker restart and output cap accurately.
+- Updated the service-worker cache to v10.
 
 
 ### v0.9 — isolated Python execution
