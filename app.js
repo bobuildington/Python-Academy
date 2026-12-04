@@ -119,8 +119,8 @@ quiz.push(
 {q:"What does idempotent mean for an automation?",a:["It runs once","Repeating it does not create unintended duplicate effects","It uses no variables","It always runs asynchronously"],c:1,why:"Idempotent operations can be repeated safely."}
 );
 let saved={};try{saved=JSON.parse(localStorage.getItem('pyacademy')||'{}')}catch{}
-const state={done:saved.done||[],notes:saved.notes||{},bookmarks:saved.bookmarks||[],xp:saved.xp||0,theme:saved.theme||'light',quizRewarded:!!saved.quizRewarded};
-let page='home',moduleIndex=0,lessonIndex=0,refCategory='All',pyodide=null,pyodideLoading=false,answers={},quizRewarded=!!saved.quizRewarded;
+const state={done:saved.done||[],notes:saved.notes||{},bookmarks:saved.bookmarks||[],xp:saved.xp||0,theme:saved.theme||'light',quizRewarded:!!saved.quizRewarded,codingDone:saved.codingDone||[]};
+let page='home',moduleIndex=0,lessonIndex=0,refCategory='All',pyodide=null,pyodideLoading=false,answers={},quizRewarded=!!saved.quizRewarded,selectedCoding=0,showCodingHint=false;
 const allLessons=()=>curriculum.flatMap((m,mi)=>m.lessons.map((l,li)=>({m,mi,l,li,id:mi+'-'+li})));
 const pct=()=>Math.round(state.done.length/allLessons().length*100);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
