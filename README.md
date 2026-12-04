@@ -6,7 +6,7 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 
 - Responsive dashboard and 11-module, 44-lesson learning path from beginner through advanced topics.
 - Guided lessons with runnable examples, completion tracking and personal notes.
-- In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/).
+- In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/) inside a dedicated Web Worker, keeping the interface responsive while code runs.\n- A 10-second execution limit, worker restart for timed-out programs, and a 200,000-character output cap.
 - Searchable reference for built-in functions, common methods and standard-library modules.
 - Expanded knowledge quiz, answer-checked lesson exercises, and a browser-based coding lab with 9 challenges, automated test cases and automatically saved solution drafts;
 - Six guided projects with persistent checklists; the Inventory CSV Checker includes a five-checkpoint interactive course with editable code, Pyodide tests, autosaved drafts and XP rewards.
@@ -24,7 +24,7 @@ No build step or package installation is required.
 
 ## Running Python in the browser
 
-The playground loads Pyodide from jsDelivr on first use. That initial download requires an internet connection. After Pyodide has loaded, Python code executes in the browser using WebAssembly; code is not sent to a server. The application shell is cached for offline access, but a first-time offline visit cannot download Pyodide.
+The playground loads Pyodide 0.27.7 from jsDelivr on first use. That initial download requires an internet connection. Python code then executes in a dedicated Web Worker using WebAssembly; code is not sent to a server or run on a backend. The worker keeps infinite loops from freezing the interface: a run is stopped after 10 seconds and the worker is restarted. Output is capped to prevent accidental print floods. This is a browser learning sandbox, not a hardened environment for running hostile code. The application shell is cached for offline access, but a first-time offline visit cannot download Pyodide.
 
 ## Local development
 
@@ -76,3 +76,4 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Each checkpoint includes explanations, editable Python code and automated tests using the existing browser Python runtime.
 - Drafts and completed checkpoints save locally and are included in progress backups; passing a checkpoint awards XP.
 - Updated the service-worker cache to v8.
+\n\n### v0.9 — isolated Python execution\n\n- Moved playground, challenge and Inventory CSV Checker execution off the page's main thread into a dedicated Web Worker.\n- Added a 10-second run timeout that terminates and restarts the worker, plus a 200,000-character output cap.\n- Python code is not sent to a server; the browser downloads Pyodide on first use.\n
