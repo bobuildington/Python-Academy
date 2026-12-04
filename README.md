@@ -8,8 +8,8 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 - Guided lessons with runnable examples, completion tracking and personal notes.
 - In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/).
 - Searchable reference for built-in functions, common methods and standard-library modules.
-- Expanded knowledge quiz, answer-checked lesson exercises, and a browser-based coding lab with 5 challenges and automated test cases.
-- Guided project plans, coding achievements, bookmarks and progress export/import.
+- Expanded knowledge quiz, answer-checked lesson exercises, and a browser-based coding lab with 5 challenges and automated test cases;
+- Six guided projects with persistent stage-by-stage checklists, project notes, coding achievements, bookmarks and progress export/import.
 - Local progress storage and a service worker for caching the app shell.
 
 ## Publish with GitHub Pages
