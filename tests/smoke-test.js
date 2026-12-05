@@ -22,7 +22,7 @@ assert.match(rpg,/requiresLoop:true/);
 assert.match(rpg,/requiresLogicData:true/);
 assert.match(rpg,/Logic & Data Boss/);
 assert.match(rpg,/route_to_key/);
-assert.match(rpg,/if\\s+has_key/);
+assert.match(rpg,/if\s+has_key/);
 assert.match(rpg,/curriculumVersion:3/);
 for(const text of ['First Steps','Repeating Hall','Foundations Boss','The Gatekeeper','Message in a Bottle','The Switchback','Logic & Data Boss','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
   assert.ok(rpg.includes(text),'Missing RPG feature: '+text);
