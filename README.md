@@ -152,4 +152,6 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Aligned tutor hints one-to-one with all 16 levels and added a runtime alignment guard.
 - Added a compact, expandable mobile level picker with a count of cleared quests and a scrollable level list.
 - Added a compact advanced-template drawer for while loops, dictionary routes, try/except and parameterized functions, with the cursor placed at the useful edit point.
-- Migrated saved quest progress around the inserted arithmetic level and updated the service-worker cache to v43.
+- Removed the unused legacy hero sprite sheets and generic canvas character fallback. The selected knight sprite now redraws the scene as soon as it finishes loading.
+- Added per-level code draft autosave to this device, restoring each draft after switching levels or reloading the page.
+- Migrated saved quest progress around the inserted arithmetic level and updated the service-worker cache to v44.
