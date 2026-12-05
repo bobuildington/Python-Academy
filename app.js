@@ -155,7 +155,8 @@ function mergeBackup(data){
  mergeDrafts(state.codingDrafts,data.codingDrafts,codingChallenges.length);
  if(record(data.projectProgress))for(const [key,values] of Object.entries(data.projectProgress)){const index=Number(key);if(Number.isInteger(index)&&index>=0&&index<projects.length&&Array.isArray(values)){const target=state.projectProgress[key]||(state.projectProgress[key]=[]);mergeUnique(target,values,value=>Number.isInteger(value)&&value>=0&&value<(projects[index][4]||[]).length)}}
  if(record(data.projectCourseDone))for(const [key,values] of Object.entries(data.projectCourseDone)){if((key==='1'||key==='2')&&Array.isArray(values)){const target=state.projectCourseDone[key]||(state.projectCourseDone[key]=[]),limit=key==='1'?inventoryCourse.length:expenseCourse.length;mergeUnique(target,values,value=>Number.isInteger(value)&&value>=0&&value<limit)}}
- mergeDrafts(state.projectCourseDrafts,data.projectCourseDrafts,inventoryCourse.length);\n if(record(data.projectCourseDrafts))for(const [key,value] of Object.entries(data.projectCourseDrafts)){const match=/^expense-(\d+)$/.exec(key);if(match&&Number(match[1])<expenseCourse.length&&typeof value==='string'&&value.length<=50000&&!Object.hasOwn(state.projectCourseDrafts,key))state.projectCourseDrafts[key]=value}
+ mergeDrafts(state.projectCourseDrafts,data.projectCourseDrafts,inventoryCourse.length);
+ if(record(data.projectCourseDrafts))for(const [key,value] of Object.entries(data.projectCourseDrafts)){const match=/^expense-(\d+)$/.exec(key);if(match&&Number(match[1])<expenseCourse.length&&typeof value==='string'&&value.length<=50000&&!Object.hasOwn(state.projectCourseDrafts,key))state.projectCourseDrafts[key]=value}
 }
 function persist(){localStorage.setItem('pyacademy',JSON.stringify(state))}
 function notify(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
