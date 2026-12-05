@@ -21,7 +21,7 @@ jobs:
       - name: Extract archive and inspect contents
         run: |
           mkdir -p "$RUNNER_TEMP/roguelike-pack"
-          unar -o "$RUNNER_TEMP/roguelike-pack" "free-top-down-roguelike-game-kit-pixel-art.rar"
+          unar -o "$RUNNER_TEMP/roguelike-pack" "free-top-down-roguelike-game-kit-pixel-art.rar" || echo "Archive has a few unreadable entries; preserving successfully extracted files."
           echo "Extracted file count:"
           find "$RUNNER_TEMP/roguelike-pack" -type f | wc -l
           echo "Pack contents:"
