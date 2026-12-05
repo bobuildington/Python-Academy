@@ -8,7 +8,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v26/);
+assert.match(sw,/python-academy-v27/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png','hero-down-idle.png','hero-down-walk.png','hero-side-idle.png','hero-side-walk.png','hero-up-idle.png','hero-up-walk.png']) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
@@ -20,7 +20,7 @@ assert.match(rpg,/rpg-character-sheet/);
 assert.match(rpg,/heroWalkingUntil/);
 assert.match(rpg,/MOVE_INTERVAL_MS=1000/);
 assert.match(rpg,/Playing moves · 1 step per second/);
-assert.match(rpg,/await new Promise\(resolve=>setTimeout\(resolve,MOVE_INTERVAL_MS\)\)/);
+assert.match(rpg,/await new Promise\(resolve=>setTimeout\(resolve,MOVE_INTERVAL_MS\/speedMultiplier\)\)/);\nassert.match(rpg,/Always render a high-contrast stone block/);\nassert.match(rpg,/id=\"rpg-speed\"/);\nassert.match(rpg,/speedMultiplier===1\?2:1/);
 assert.match(rpg,/requiresLoop:true/);
 assert.match(rpg,/requiresLogicData:true/);
 assert.match(rpg,/function explainPythonFailure/);
@@ -44,7 +44,7 @@ function el(id){
     innerHTML:'',textContent:'',value:'',disabled:false,
     classList:{add(){},remove(){},toggle(){}},
     listeners:{},
-    addEventListener(type,fn){this.listeners[type]=fn},
+    addEventListener(type,fn){this.listeners[type]=fn},\n    setAttribute(name,value){this[name]=value},
     querySelectorAll(){return[]},
     getContext(){return{fillRect(){},clearRect(){},drawImage(){},set fillStyle(v){},set imageSmoothingEnabled(v){}}}
   };
@@ -83,12 +83,12 @@ assert.ok(!rpg.slice(0,rpg.indexOf('name:"Repeating Hall"')).includes('for step 
 assert.ok(rpg.includes('for step in range(3)'),'Second level lesson must demonstrate a range() loop');
 assert.ok(rpg.includes('#E##########'),'Second level exit must sit at the end of the narrow wall-guided corridor');
 assert.ok(rpg.includes('##########.#'),'Second level vertical turns must be bounded by walls');
-assert.ok(rpg.includes('The walls form one continuous corridor'),'Second level hint should guide without revealing the route');
+assert.ok(rpg.includes('The walls form one continuous corridor'),'Second level hint should guide without revealing the route');\nassert.ok(rpg.includes('rect(px+2,py+5,44,10,\"#a4b49d\")'),'Walls must have a high-contrast raised top edge');
 const styles=fs.readFileSync('styles.css','utf8');
 assert.match(styles,/\.rpg-game-card,\.rpg-code-card\{display:contents\}/);
 assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bottom\)\)/);
 
-  assert.equal(el('rpg-name').textContent,'First Steps');
+  assert.equal(el('rpg-name').textContent,'First Steps');\n  assert.equal(el('rpg-speed').textContent,'Speed: 1×');\n  el('rpg-speed').listeners.click();\n  assert.equal(el('rpg-speed').textContent,'Speed: 2×');\n  assert.equal(el('rpg-speed')['aria-pressed'],'true');\n  el('rpg-speed').listeners.click();\n  assert.equal(el('rpg-speed').textContent,'Speed: 1×');
   assert.equal(el('rpg-editor').value,'','The editor should start empty');
   el('rpg-editor').value=route.map(dir=>'move("'+dir+'")').join('\\n');
   await el('rpg-run').listeners.click();
