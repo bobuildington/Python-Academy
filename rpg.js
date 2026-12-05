@@ -35,13 +35,13 @@ function animateWalk(){if(typeof requestAnimationFrame!=="function")return;const
 async function run(){if(busy)return;let code=$("rpg-editor").value.trim();if(!code)return;$("rpg-run").disabled=true;$("rpg-run").textContent="Running…";$("rpg-runtime").textContent="Executing Python";busy=true;player=level().start.slice();hasKey=inventory.includes("Brass Key");draw();let pre='has_key = False\ndef move(direction):\n    print("__QUEST_MOVE__:" + str(direction))\ndef collect():\n    print("__QUEST_COLLECT__")\ndef say(message):\n    print("__QUEST_SAY__:" + str(message))\n';try{let result=await window.PythonRunner.run({code:pre+code,timeoutMs:8000}),log=[],won=false;for(let line of (result.output||"").split(/\r?\n/)){if(line.startsWith("__QUEST_MOVE__:")){let dir=line.slice(15).trim().replace(/^['"]|['"]$/g,"").toLowerCase(),r=step(dir);log.push(r==="EXIT"?"You found the stairs!":r);if(r==="EXIT"){won=true;break}}else if(line.trim()==="__QUEST_COLLECT__"){if(level().requiresKey&&player[0]===6&&player[1]===5){hasKey=true;if(!inventory.includes("Brass Key"))inventory.push("Brass Key");save();renderHud();log.push("Key collected! The gate is open. Brass Key added to inventory.")}else log.push("There is nothing here to collect.")}else if(line.startsWith("__QUEST_SAY__:"))log.push(line.slice(14));else if(line.trim())log.push(line)}if(result.error)log.push(result.error);if(result.status==="timeout")log.push("Program timed out. Check your loop.");if(won&&level().requiresLoop&&!/\bfor\s+\w+\s+in\s+range\s*\(/.test(code)){won=false;log.push("Boss assessment: the route is complete, but your solution must include a for loop with range(). Review Repeating Hall and try again.");}
 if(won&&level().requiresLogicData){
 const requirements=[
-[/\\b\\w+\\s*=\\s*["'][^"']*["']/.test(code),"a string stored in a variable"],
-[/\\bsay\\s*\\(\\s*\\w+\\s*\\)/.test(code),"say(message) using your string variable"],
-[/\\b\\w+\\s*=\\s*\\[/.test(code),"a list"],
-[/\\bfor\\s+\\w+(?:\\s*,\\s*\\w+)?\\s+in\\s+\\w+\\s*:/.test(code),"a for loop that iterates over a list"],
-[/\\bcollect\\s*\\(\\s*\\)/.test(code),"collect()"],
-[/\\bhas_key\\s*=\\s*True\\b/.test(code),"has_key = True"],
-[/\\bif\\s+has_key\\s*:/.test(code),"if has_key:"]
+[/\b\w+\s*=\s*["'][^"']*["']/.test(code),"a string stored in a variable"],
+[/\bsay\s*\(\s*\w+\s*\)/.test(code),"say(message) using your string variable"],
+[/\b\w+\s*=\s*\[/.test(code),"a list"],
+[/\bfor\s+\w+(?:\s*,\s*\w+)?\s+in\s+\w+\s*:/.test(code),"a for loop that iterates over a list"],
+[/\bcollect\s*\(\s*\)/.test(code),"collect()"],
+[/\bhas_key\s*=\s*True\b/.test(code),"has_key = True"],
+[/\bif\s+has_key\s*:/.test(code),"if has_key:"]
 ];
 const missing=requirements.filter(item=>!item[0]).map(item=>item[1]);
 if(missing.length){won=false;log.push("Boss assessment: your route is complete, but your code still needs "+missing.join(", ")+". Review the Logic & Data lessons and try again.");}
