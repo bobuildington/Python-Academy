@@ -18,6 +18,8 @@ assert.match(rpg,/rewardXp=100/);
 assert.match(rpg,/Brass Key/);
 assert.match(rpg,/rpg-character-sheet/);
 assert.match(rpg,/heroWalkingUntil/);
+assert.match(rpg,/if\(heroFacing==="east"\)\{ctx\.translate\(x\+48,y\);ctx\.scale\(-1,1\);/,"Horizontal sprite should be mirrored only when facing east");
+assert.doesNotMatch(rpg,/if\(heroFacing==="west"\)\{ctx\.translate\(x\+48,y\);ctx\.scale\(-1,1\);/,"West-facing sprite should use the source orientation");
 assert.match(rpg,/MOVE_INTERVAL_MS=1000/);
 assert.match(rpg,/Playing moves · \"\+speedMultiplier\+\"× speed/);
 assert.match(rpg,/await new Promise\(resolve=>setTimeout\(resolve,MOVE_INTERVAL_MS\/speedMultiplier\)\)/);
