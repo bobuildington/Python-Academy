@@ -8,7 +8,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v22/);
+assert.match(sw,/python-academy-v23/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png','hero-down-idle.png','hero-down-walk.png','hero-side-idle.png','hero-side-walk.png','hero-up-idle.png','hero-up-walk.png']) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
@@ -19,8 +19,12 @@ assert.match(rpg,/Brass Key/);
 assert.match(rpg,/rpg-character-sheet/);
 assert.match(rpg,/heroWalkingUntil/);
 assert.match(rpg,/requiresLoop:true/);
-assert.match(rpg,/curriculumVersion:2/);
-for(const text of ['First Steps','Repeating Hall','Foundations Boss','The Gatekeeper','Message in a Bottle','The Switchback','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
+assert.match(rpg,/requiresLogicData:true/);
+assert.match(rpg,/Logic & Data Boss/);
+assert.match(rpg,/route_to_key/);
+assert.match(rpg,/if\s+has_key/);
+assert.match(rpg,/curriculumVersion:3/);
+for(const text of ['First Steps','Repeating Hall','Foundations Boss','The Gatekeeper','Message in a Bottle','The Switchback','Logic & Data Boss','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
   assert.ok(rpg.includes(text),'Missing RPG feature: '+text);
 }
 assert.match(app,/function expenseProjectPage\(\)/);
@@ -82,6 +86,6 @@ assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bo
   assert.equal(progress.xp,100);
   assert.equal(progress.gold,25);
   assert.match(el('rpg-status').textContent,/LEVEL CLEARED/);
-  assert.match(el('rpg-total').textContent,/1 \/ 7 levels/);
-  process.stdout.write('RPG tests passed: seven-level curriculum, mobile play layout, validated key helper and simulated room completion/progression.\\n');
+  assert.match(el('rpg-total').textContent,/1 \/ 8 levels/);
+  process.stdout.write('RPG tests passed: eight-level curriculum, mobile play layout, validated key helper, section boss requirements and simulated room completion/progression.\\n');
 })().catch(error=>{console.error(error);process.exitCode=1;});
