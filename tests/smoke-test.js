@@ -7,9 +7,9 @@ const html=fs.readFileSync('index.html','utf8');
 const sw=fs.readFileSync('sw.js','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v18/);
+assert.match(sw,/python-academy-v19/);
 assert.match(sw,/rpg\.js/);
-for(const text of ['First Steps','Repeating Hall','The Gatekeeper','Message in a Bottle','The Switchback','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','data-dir','rpg-level-btn']) {
+for(const text of ['First Steps','Repeating Hall','The Gatekeeper','Message in a Bottle','The Switchback','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
   assert.ok(rpg.includes(text),'Missing RPG feature: '+text);
 }
 assert.match(app,/function expenseProjectPage\(\)/);
@@ -53,8 +53,11 @@ const context={
 const markup=el('content').innerHTML;
 assert.ok(markup.indexOf('class="rpg-scene-wrap"')<markup.indexOf('class="rpg-actions"'),'Run controls must follow the game display');
 assert.ok(markup.indexOf('class="rpg-actions"')<markup.indexOf('id="rpg-editor"'),'Run controls must be positioned before the editor in the play flow');
-assert.ok(markup.indexOf('class="rpg-actions"')<markup.indexOf('class="rpg-mobile-controls"'),'Run controls must sit immediately below the game before touch controls');
-assert.ok(markup.includes('aria-label="Move north"'),'Touch controls need accessible labels');
+assert.ok(!markup.includes('rpg-mobile-controls'),'Gameplay must not expose directional touch controls');
+assert.ok(!markup.includes('data-dir'),'Player movement must be controlled by Python code only');
+assert.ok(rpg.includes('move("north")\\nmove("north")\\nmove("east")'),'First level must start with individual movement commands');
+assert.ok(!rpg.slice(0,rpg.indexOf('name:"Repeating Hall"')).includes('for step in range'),'First level must not require loops before they are taught');
+assert.ok(rpg.includes('for step in range(9)'),'Second level must introduce range() loops');
 const styles=fs.readFileSync('styles.css','utf8');
 assert.match(styles,/\.rpg-game-card,\.rpg-code-card\{display:contents\}/);
 assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bottom\)\)/);
