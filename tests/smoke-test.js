@@ -7,7 +7,7 @@ const html=fs.readFileSync('index.html','utf8');
 const sw=fs.readFileSync('sw.js','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v17/);
+assert.match(sw,/python-academy-v18/);
 assert.match(sw,/rpg\.js/);
 for(const text of ['First Steps','Repeating Hall','The Gatekeeper','Message in a Bottle','The Switchback','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','data-dir','rpg-level-btn']) {
   assert.ok(rpg.includes(text),'Missing RPG feature: '+text);
@@ -50,6 +50,15 @@ const context={
   assert.match(el('content').innerHTML,/PYTHON QUEST/);
   assert.match(el('content').innerHTML,/rpg-scene/);
   assert.match(el('content').innerHTML,/rpg-editor/);
+const markup=el('content').innerHTML;
+assert.ok(markup.indexOf('class="rpg-scene-wrap"')<markup.indexOf('class="rpg-actions"'),'Run controls must follow the game display');
+assert.ok(markup.indexOf('class="rpg-actions"')<markup.indexOf('id="rpg-editor"'),'Run controls must be positioned before the editor in the play flow');
+assert.ok(markup.indexOf('class="rpg-actions"')<markup.indexOf('class="rpg-mobile-controls"'),'Run controls must sit immediately below the game before touch controls');
+assert.ok(markup.includes('aria-label="Move north"'),'Touch controls need accessible labels');
+const styles=fs.readFileSync('styles.css','utf8');
+assert.match(styles,/\.rpg-game-card,\.rpg-code-card\{display:contents\}/);
+assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bottom\)\)/);
+
   assert.equal(el('rpg-name').textContent,'First Steps');
   assert.ok(el('rpg-editor').value.includes('move'));
   await el('rpg-run').listeners.click();
@@ -58,5 +67,5 @@ const context={
   assert.equal(progress.unlocked,1);
   assert.match(el('rpg-status').textContent,/LEVEL CLEARED/);
   assert.match(el('rpg-total').textContent,/1 \/ 6 levels/);
-  process.stdout.write('RPG tests passed: six-level curriculum, startup, validated key helper and simulated room completion/progression.\\n');
+  process.stdout.write('RPG tests passed: six-level curriculum, mobile play layout, validated key helper and simulated room completion/progression.\\n');
 })().catch(error=>{console.error(error);process.exitCode=1;});
