@@ -83,10 +83,10 @@ body{background:#111b1d;color:#e9e6d9;font-family:Inter,system-ui,sans-serif}.si
   .rpg-brief{order:1;margin:0;padding:12px 13px;background:#293b35;border:1px solid #d8c58a30;border-radius:9px}
   .rpg-level-head{order:2;padding:12px 4px 8px}
   .rpg-scene-wrap{order:3;width:100%;margin:0;border-radius:8px}
-  .rpg-mobile-controls{order:4;display:flex;justify-content:center;align-items:center;gap:10px;padding:5px 0}
+  .rpg-mobile-controls{order:5;display:flex;justify-content:center;align-items:center;gap:10px;padding:5px 0}
   .rpg-mobile-controls>button,.rpg-mobile-controls div button{width:48px;height:46px;min-width:48px;font-size:17px;border:1px solid #d5bd7680;border-radius:9px;background:#263b35;color:#f0d990}
   .rpg-mobile-controls div{display:flex;gap:7px}
-  .rpg-actions{order:5;position:sticky;bottom:calc(7px + env(safe-area-inset-bottom));z-index:6;margin:0;padding:7px;background:#172724ed;border:1px solid #d7c58a55;border-radius:11px;box-shadow:0 5px 18px #0006;backdrop-filter:blur(8px)}
+  .rpg-actions{order:4;position:sticky;bottom:calc(7px + env(safe-area-inset-bottom));z-index:6;margin:0;padding:7px;background:#172724ed;border:1px solid #d7c58a55;border-radius:11px;box-shadow:0 5px 18px #0006;backdrop-filter:blur(8px)}
   .rpg-run,.rpg-reset{min-height:49px;font-size:13px}
   .rpg-run{flex:1.35}
   .rpg-reset{flex:1}
