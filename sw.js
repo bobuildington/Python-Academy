@@ -1,4 +1,4 @@
-const CACHE_NAME = 'python-academy-v42';
+const CACHE_NAME = 'python-academy-v43';
 const APP_FILES = [
   './', './index.html', './styles.css', './app.js', './rpg.js',
   './python-runner.js', './python-worker.js', './manifest.webmanifest',

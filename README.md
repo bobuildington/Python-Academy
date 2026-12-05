@@ -151,4 +151,5 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Added concept checks so the new rooms require the Python structures they teach, alongside reaching the stairs.
 - Aligned tutor hints one-to-one with all 16 levels and added a runtime alignment guard.
 - Added a compact, expandable mobile level picker with a count of cleared quests and a scrollable level list.
-- Migrated saved quest progress around the inserted arithmetic level and updated the service-worker cache to v42.
+- Added a compact advanced-template drawer for while loops, dictionary routes, try/except and parameterized functions, with the cursor placed at the useful edit point.
+- Migrated saved quest progress around the inserted arithmetic level and updated the service-worker cache to v43.
