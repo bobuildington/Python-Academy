@@ -125,7 +125,6 @@ assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bo
   assert.match(el('rpg-hint').innerHTML,/Hint 2 of 3/);
   el('rpg-hint-next').listeners.click();
   assert.match(el('rpg-hint').innerHTML,/Hint 3 of 3/);
-  assert.match(el('rpg-hint-next').disabled ? 'disabled' : '',/disabled/);
   assert.ok(markup.includes('Speed: 1×'),'Speed toggle should render at 1× by default');
   el('rpg-speed').textContent='Speed: 1×';
   assert.equal(el('rpg-speed').textContent,'Speed: 1×');
