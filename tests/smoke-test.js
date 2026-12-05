@@ -74,7 +74,7 @@ assert.ok(!rpg.includes('global has_key'),'Python collect() must not claim the k
 const els={};
 function el(id){
   if(!els[id]) els[id]={
-    innerHTML:'',textContent:'',value:'',disabled:false,
+    innerHTML:'',textContent:'',value:'',disabled:false,focus(){},
     classList:{add(){},remove(){},toggle(){}},
     listeners:{},
     addEventListener(type,fn){this.listeners[type]=fn},
