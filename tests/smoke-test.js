@@ -1,6 +1,7 @@
 const fs=require('node:fs');
 const vm=require('node:vm');
 const assert=require('node:assert/strict');
+// Regression coverage for concept-gated RPG progression.
 const app=fs.readFileSync('app.js','utf8');
 const rpg=fs.readFileSync('rpg.js','utf8');
 const html=fs.readFileSync('index.html','utf8');
