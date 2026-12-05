@@ -1,15 +1,20 @@
 # Game asset credits
 
+## CraftPix — Free Top-Down Roguelike Game Kit
+
+- Creator: CraftPix
+- Asset pack: Free Top-Down Roguelike Game Kit — Pixel Art
+- Licence: CraftPix Freebie Products terms, https://craftpix.net/file-licenses/
+- Licence version included with the user-supplied pack: 4 December 2026
+- Permitted use: use and modify the assets in personal and commercial projects, including games
+- Restrictions: do not resell or redistribute the artwork as a standalone asset collection, or provide an asset-export feature
+
+Python Quest uses a small selection of the supplied pack's character animation strips and dungeon floor/wall tiles as integrated in-game artwork. The complete source pack is not included in the application. The game does not provide an asset download or export feature.
+
 ## Kenney Tiny Dungeon
 
 - Creator: Kenney (Kenney Vleugels)
 - Official source: https://kenney.nl/assets/tiny-dungeon
 - Licence: Creative Commons Zero 1.0 Universal (CC0)
-- Tile size: 16 × 16 pixels
-- Pack contents: 130+ dungeon tiles, characters, items and monsters
-- Acknowledgement: CC0 does not require attribution; credit is included as a courtesy.
 
-The player character sprite is loaded from a community mirror of the original CC0 pack:
-https://github.com/giobi/sgravoquest-assets
-
-The game includes a hand-drawn canvas fallback if the sprite cannot load. The game itself does not depend on a paid service or account.
+The previous CC0 asset reference is retained for attribution history; the current player and dungeon artwork is supplied by CraftPix.
