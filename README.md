@@ -6,7 +6,7 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 
 - Responsive dashboard and 11-module, 44-lesson learning path from beginner through advanced topics.
 - Guided lessons with examples that can be run directly inside each lesson, completion tracking and personal notes.
-- In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/) inside a dedicated Web Worker, keeping the interface responsive while code runs.
+- In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/) inside a dedicated Web Worker, keeping the interface responsive while code runs. Runs are serialized; worker startup is bounded and crashed or timed-out workers are restarted.
 - A 10-second execution limit, worker restart for timed-out programs, and a 200,000-character output cap.
 - Searchable reference for built-in functions, common methods and standard-library modules.
 - Beginner function tests demonstrate that an optional trailing semicolon does not change a return value; the add_numbers challenge covers positive, negative and decimal inputs.
@@ -119,3 +119,11 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Expense course drafts and completion are stored separately from the Inventory CSV Checker, included in progress backups and award 20 XP per newly passed checkpoint.
 - Added course entry points and completion progress to the project workshop and dashboard.
 - Updated the service-worker cache to v15.
+
+
+### v1.6 — Python runner recovery and editor flow
+
+- Serialized Python runs so quest and practice code cannot overwrite one another while the worker starts.
+- Added a bounded worker startup wait and immediate recovery when a worker crashes during execution.
+- Placed Quick Insert directly below the quest editor in both document and mobile display order.
+- Added behavior tests for concurrent starts, worker crashes and timeout recovery; updated the service-worker cache to v39.

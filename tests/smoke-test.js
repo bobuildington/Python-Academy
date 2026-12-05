@@ -9,7 +9,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v38/);
+assert.match(sw,/python-academy-v39/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png',...['knight','ranger','mage'].flatMap(c=>['down','side','up'].flatMap(d=>['idle','walk'].map(a=>c+'-'+d+'-'+a+'.png')))]) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
@@ -111,6 +111,7 @@ const context={
 const markup=el('content').innerHTML;
 assert.ok(markup.indexOf('class="rpg-scene-wrap"')<markup.indexOf('class="rpg-actions"'),'Run controls must follow the game display');
 assert.ok(markup.indexOf('class="rpg-actions"')<markup.indexOf('id="rpg-editor"'),'Run controls must be positioned before the editor in the play flow');
+assert.ok(markup.indexOf('id="rpg-editor"')<markup.indexOf('class="rpg-quick-tools"')&&markup.indexOf('class="rpg-quick-tools"')<markup.indexOf('class="rpg-practice-lab"'),'Quick Insert should sit directly below the quest editor and before the optional practice lab');
 assert.ok(!markup.includes('rpg-mobile-controls'),'Gameplay must not expose directional touch controls');
 assert.ok(!markup.includes('data-dir'),'Player movement must be controlled by Python code only');
 assert.ok(!rpg.includes(',sample:'),'Levels must not contain prefilled solution code');
@@ -124,6 +125,8 @@ assert.ok(rpg.includes('rect(px+2,py+5,44,10,\"#a4b49d\")'),'Walls must have a h
 const styles=fs.readFileSync('styles.css','utf8');
 assert.match(styles,/\.rpg-game-card,\.rpg-code-card\{display:contents\}/);
 assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bottom\)\)/);
+assert.match(styles,/\.rpg-quick-tools\{order:8\}/,'Mobile flow should place Quick Insert immediately after the editor');
+assert.match(styles,/\.rpg-practice-lab\{order:9\}/,'Mobile flow should keep the optional lab after Quick Insert');
 
   assert.equal(el('rpg-name').textContent,'First Steps');
   assert.match(el('rpg-hint').innerHTML,/Hint 1 of 3/);
