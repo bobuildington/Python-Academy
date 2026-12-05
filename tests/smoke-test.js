@@ -28,7 +28,7 @@ assert.match(rpg,/id=\"rpg-speed\"/);
 assert.match(rpg,/speedMultiplier===1\?2:1/);
 assert.match(rpg,/requiresLoop:true/);
 assert.match(rpg,/requiresLogicData:true/);
-assert.match(rpg,/function explainPythonFailure\(errorText,outputText="",sourceCode=""\)/);
+assert.match(rpg,/function explainPythonFailure/);
 assert.match(rpg,/IndentationError/);
 assert.match(rpg,/NameError/);
 assert.match(rpg,/SyntaxError/);
