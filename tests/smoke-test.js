@@ -19,7 +19,7 @@ assert.match(rpg,/Brass Key/);
 assert.match(rpg,/rpg-character-sheet/);
 assert.match(rpg,/heroWalkingUntil/);
 assert.match(rpg,/MOVE_INTERVAL_MS=1000/);
-assert.match(rpg,/Playing moves · 1 step per second/);
+assert.match(rpg,/Playing moves · \"\+speedMultiplier\+\"× speed/);
 assert.match(rpg,/await new Promise\(resolve=>setTimeout\(resolve,MOVE_INTERVAL_MS\/speedMultiplier\)\)/);
 assert.match(rpg,/Always render a high-contrast stone block/);
 assert.match(rpg,/id=\"rpg-speed\"/);
@@ -49,7 +49,7 @@ function el(id){
     listeners:{},
     addEventListener(type,fn){this.listeners[type]=fn},\n    setAttribute(name,value){this[name]=value},
     querySelectorAll(){return[]},
-    getContext(){return{fillRect(){},clearRect(){},drawImage(){},set fillStyle(v){},set imageSmoothingEnabled(v){}}}
+    getContext(){return{fillRect(){},clearRect(){},drawImage(){},set fillStyle(v){},set strokeStyle(v){},set lineWidth(v){},set imageSmoothingEnabled(v){},strokeRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){}}}
   };
   return els[id];
 }
