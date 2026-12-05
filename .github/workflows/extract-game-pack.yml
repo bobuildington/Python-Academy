@@ -1,0 +1,41 @@
+name: Extract uploaded roguelike asset pack
+on:
+  push:
+    branches: [feature/import-roguelike-pack]
+    paths: ['.github/workflows/extract-game-pack.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/import-roguelike-pack
+          persist-credentials: true
+      - name: Install 7-Zip
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y 7zip
+      - name: Extract archive and inspect contents
+        run: |
+          mkdir -p "$RUNNER_TEMP/roguelike-pack"
+          7zz x -y "free-top-down-roguelike-game-kit-pixel-art.rar" "-o$RUNNER_TEMP/roguelike-pack"
+          echo "Extracted file count:"
+          find "$RUNNER_TEMP/roguelike-pack" -type f | wc -l
+          echo "Pack contents:"
+          find "$RUNNER_TEMP/roguelike-pack" -type f | sort | head -300
+          echo "License/readme candidates:"
+          find "$RUNNER_TEMP/roguelike-pack" -type f | grep -Ei '(^|/)(license|licence|readme|credits|terms)(\\.|$)' || true
+      - name: Preserve extracted files on this development branch
+        run: |
+          mkdir -p assets/roguelike-pack
+          cp -a "$RUNNER_TEMP/roguelike-pack/." assets/roguelike-pack/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/roguelike-pack
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract uploaded roguelike game pack"
+            git push
+          fi
