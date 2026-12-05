@@ -121,3 +121,6 @@ body{background:#111b1d;color:#e9e6d9;font-family:Inter,system-ui,sans-serif}.si
 .rpg-level-btn.boss{border-color:#d7bd7655;background:#302f27}
 .rpg-level-btn.boss.active{border-color:#e7c77c;background:#49402b}
 .rpg-level-btn.boss>span{background:#725b2e;color:#f4dfa1}
+
+/* Playback speed control */
+.rpg-speed{border:1px solid #d7c58a66;border-radius:7px;padding:10px 12px;background:#273b35;color:#e6d39b;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}.rpg-speed[aria-pressed="true"]{background:#66552e;border-color:#e9c77b;color:#fff0bd}@media(max-width:560px){.rpg-speed{flex:0 0 auto;padding:9px 10px;min-height:49px;font-size:11px}.rpg-actions{gap:6px}.rpg-run{flex:1.1}.rpg-reset{flex:1}}
