@@ -14,6 +14,8 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 - Project-course drafts and checkpoint completions are included in progress backups.
 - Local progress storage and a network-first service worker that refreshes app files while retaining an offline cache. Saved progress is type-checked before use so damaged browser storage cannot silently break startup.
 
+- A Node-based startup smoke test renders the dashboard and visits every primary navigation view during CI, catching runtime rendering errors that syntax checks cannot detect.
+
 ## Publish with GitHub Pages
 
 1. Open **Settings → Pages** in this repository.
