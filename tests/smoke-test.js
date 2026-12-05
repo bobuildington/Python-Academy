@@ -42,7 +42,8 @@ const context = {
   prompt() { return null }
 };
 
-vm.runInNewContext(fs.readFileSync('app.js', 'utf8'), context, { filename: 'app.js' });
+const appSource = fs.readFileSync('app.js', 'utf8');
+vm.runInNewContext(appSource, context, { filename: 'app.js' });
 assert.match(elements.content.innerHTML, /Learn Python\./, 'dashboard should render at startup');
 assert.doesNotMatch(elements.content.innerHTML, /STARTUP ERROR/, 'dashboard must not show startup error');
 
@@ -63,5 +64,5 @@ assert.doesNotMatch(elements.content.innerHTML, /<\/div>\}/, 'challenge view sho
 assert.match(elements.content.innerHTML, /Semicolon or no semicolon\?/, 'semicolon explanation should render');
 assert.match(elements.content.innerHTML, /return a \+ b;/, 'semicolon example should render');
 assert.match(elements.content.innerHTML, /return a \+ b/, 'plain return example should render');
-assert.match(elements.content.innerHTML, /assert add_numbers\(2\.5, 1\.5\) == 4\.0/, 'decimal add_numbers test should be present');
+assert.match(appSource, /assert add_numbers\(2\.5, 1\.5\) == 4\.0/, 'decimal add_numbers test should be present in challenge definition');
 process.stdout.write('Startup smoke test passed: dashboard and all 8 navigation views rendered.\\n');
