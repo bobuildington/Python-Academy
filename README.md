@@ -110,3 +110,12 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Added realistic bugs involving early returns, empty-input division, overwritten counters, mutating a list during iteration and unsafe numeric conversion.
 - Each debugging exercise includes a starter program, focused hint and automated edge-case tests; drafts and completion tracking use the existing progress system.
 - Updated the service-worker cache to v14.
+
+
+### v1.5 — interactive Expense Analyzer course
+
+- Added a six-checkpoint Expense Analyzer course covering CSV imports, date and amount parsing, transaction validation, monthly/category aggregation, report generation and CSV export.
+- Every checkpoint includes editable Python starter code, practical explanations and automated edge-case tests in the existing browser Python runtime.
+- Expense course drafts and completion are stored separately from the Inventory CSV Checker, included in progress backups and award 20 XP per newly passed checkpoint.
+- Added course entry points and completion progress to the project workshop and dashboard.
+- Updated the service-worker cache to v15.
