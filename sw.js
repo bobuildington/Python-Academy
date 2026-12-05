@@ -1,8 +1,8 @@
-const CACHE_NAME = 'python-academy-v19';
+const CACHE_NAME = 'python-academy-v20';
 const APP_FILES = [
   './', './index.html', './styles.css', './app.js', './rpg.js',
   './python-runner.js', './python-worker.js', './manifest.webmanifest',
-  './assets/icon.svg'
+  './assets/icon.svg',\n  './assets/game-sprites/floor.png', './assets/game-sprites/wall.png',\n  './assets/game-sprites/hero-down-idle.png', './assets/game-sprites/hero-down-walk.png',\n  './assets/game-sprites/hero-side-idle.png', './assets/game-sprites/hero-side-walk.png',\n  './assets/game-sprites/hero-up-idle.png', './assets/game-sprites/hero-up-walk.png'
 ];
 self.addEventListener('install', event => {
   self.skipWaiting();
