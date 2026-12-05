@@ -127,3 +127,10 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Added a bounded worker startup wait and immediate recovery when a worker crashes during execution.
 - Placed Quick Insert directly below the quest editor in both document and mobile display order.
 - Added behavior tests for concurrent starts, worker crashes and timeout recovery; updated the service-worker cache to v39.
+
+
+### v1.7 — safer quest recovery and saved progress
+
+- Failed or timed-out quest runs now discard partial movement and collection output, preventing a failed run from changing the world or earning a reward.
+- Saved quest progress is checked for valid level indexes, completion entries, XP, gold and inventory values before the game loads it.
+- Added regression cases for partial output from timed-out code and malformed saved progress; updated the service-worker cache to v40.

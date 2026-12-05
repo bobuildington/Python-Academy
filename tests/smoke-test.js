@@ -9,7 +9,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v39/);
+assert.match(sw,/python-academy-v40/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png',...['knight','ranger','mage'].flatMap(c=>['down','side','up'].flatMap(d=>['idle','walk'].map(a=>c+'-'+d+'-'+a+'.png')))]) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
@@ -85,15 +85,16 @@ function el(id){
   return els[id];
 }
 const document={getElementById:el};
-const storage={};
+const storage={pythonAcademyRpg:JSON.stringify({unlocked:0,current:1.5,completed:[1.5,'2',99,-1],xp:-5,gold:-8,inventory:['unknown','Brass Key','Brass Key'],curriculumVersion:3})};
 const route=['north','north',...Array(9).fill('east'),'north','north'];
 const movementOutput=route.map(dir=>'__QUEST_MOVE__:'+dir).join('\n');
+let questResult={status:'timeout',error:'Stopped after 8 seconds.',output:movementOutput};
 const context={
   Image:class{constructor(){this.complete=false;this.naturalWidth=0;this.onload=null}set src(value){}},
   document,
   window:{PythonRunner:{
     subscribe(fn){fn('ready')},
-    async run({code}){return{status:'ok',output:code.includes('sandbox')?'sandbox output':movementOutput}}
+    async run({code}){return code.includes('sandbox')?{status:'ok',output:'sandbox output'}:questResult}
   }},
   localStorage:{
     getItem(key){return storage[key]||null},
@@ -129,6 +130,12 @@ assert.match(styles,/\.rpg-quick-tools\{order:8\}/,'Mobile flow should place Qui
 assert.match(styles,/\.rpg-practice-lab\{order:9\}/,'Mobile flow should keep the optional lab after Quick Insert');
 
   assert.equal(el('rpg-name').textContent,'First Steps');
+  const sanitized=JSON.parse(storage.pythonAcademyRpg);
+  assert.equal(sanitized.current,0,'Invalid fractional level indexes should fall back to level zero');
+  assert.deepEqual(Array.from(sanitized.completed),[],'Malformed and out-of-range completion entries should be ignored');
+  assert.equal(sanitized.xp,0,'Negative saved XP should be ignored');
+  assert.equal(sanitized.gold,0,'Negative saved gold should be ignored');
+  assert.deepEqual(Array.from(sanitized.inventory),['Brass Key'],'Only known, unique inventory items should be kept');
   assert.match(el('rpg-hint').innerHTML,/Hint 1 of 3/);
   assert.match(el('rpg-hint').innerHTML,/Show next hint/);
   el('rpg-hint-next').listeners.click();
@@ -145,6 +152,13 @@ assert.match(styles,/\.rpg-practice-lab\{order:9\}/,'Mobile flow should keep the
   assert.equal(el('rpg-speed').textContent,'Speed: 1×');
   assert.equal(el('rpg-editor').value,'','The editor should start empty');
   el('rpg-editor').value=route.map(dir=>'move("'+dir+'")').join('\\n');
+  await el('rpg-run').listeners.click();
+  const afterTimeout=JSON.parse(storage.pythonAcademyRpg);
+  assert.deepEqual(Array.from(afterTimeout.completed),[],'A timed-out route must not complete the level');
+  assert.equal(afterTimeout.unlocked,0,'A timed-out route must not unlock another level');
+  assert.equal(afterTimeout.xp,0,'A timed-out route must not award XP');
+  assert.match(el('rpg-coords').textContent,/X: 1 · Y: 5/,'Partial output from a timed-out run must not move the hero');
+  questResult={status:'ok',output:movementOutput};
   await el('rpg-run').listeners.click();
   const progress=JSON.parse(storage.pythonAcademyRpg);
   assert.deepEqual(Array.from(progress.completed),[0]);
