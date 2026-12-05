@@ -33,7 +33,7 @@ assert.match(rpg,/IndentationError/);
 assert.match(rpg,/NameError/);
 assert.match(rpg,/File ["']<your code>["'], line/);
 assert.match(rpg,/Your code · line/);
-assert.match(rpg,/Python ran without errors, but the quest is not complete yet/);\nassert.match(rpg,/File \["\x27\]<your code>\["\x27\], line/);\nassert.match(rpg,/Your code · line/);\nassert.match(rpg,/Python ran without errors, but the quest is not complete yet/);
+assert.match(rpg,/Python ran without errors, but the quest is not complete yet/);
 assert.match(rpg,/SyntaxError/);
 assert.match(rpg,/Route tip: the hero cannot pass through walls/);
 assert.match(rpg,/Change the words inside the quotes/);
