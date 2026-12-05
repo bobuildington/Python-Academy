@@ -47,7 +47,8 @@ function el(id){
     innerHTML:'',textContent:'',value:'',disabled:false,
     classList:{add(){},remove(){},toggle(){}},
     listeners:{},
-    addEventListener(type,fn){this.listeners[type]=fn},\n    setAttribute(name,value){this[name]=value},
+    addEventListener(type,fn){this.listeners[type]=fn},
+    setAttribute(name,value){this[name]=value},
     querySelectorAll(){return[]},
     getContext(){return{fillRect(){},clearRect(){},drawImage(){},set fillStyle(v){},set strokeStyle(v){},set lineWidth(v){},set imageSmoothingEnabled(v){},strokeRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){}}}
   };
