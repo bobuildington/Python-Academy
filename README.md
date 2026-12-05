@@ -9,7 +9,7 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 - In-browser Python 3 execution powered by [Pyodide](https://pyodide.org/) inside a dedicated Web Worker, keeping the interface responsive while code runs.
 - A 10-second execution limit, worker restart for timed-out programs, and a 200,000-character output cap.
 - Searchable reference for built-in functions, common methods and standard-library modules.
-- Beginner function tests now demonstrate return values, valid-but-unnecessary semicolons, unreachable pass statements, and why pass alone fails; the add_numbers challenge covers positive, negative and decimal inputs.
+- Beginner function tests demonstrate that an optional trailing semicolon does not change a return value; the add_numbers challenge covers positive, negative and decimal inputs.
 - Expanded knowledge quiz, answer-checked lesson exercises, and a browser-based coding lab with 9 challenges, automated test cases and automatically saved solution drafts;
 - Six guided projects with persistent checklists; the Inventory CSV Checker includes a five-checkpoint interactive course with editable code, Pyodide tests, autosaved drafts and XP rewards.
 - Project-course drafts and checkpoint completions are included in progress backups.
@@ -100,5 +100,5 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 ### v1.3 — clearer beginner function testing
 
 - Expanded the Add two numbers challenge with decimal and negative-number test cases.
-- Added an explanation distinguishing `return`, optional semicolons, unreachable `pass`, and a function body containing only `pass`.
+- Added a beginner explanation showing that both `return a + b` and `return a + b;` pass the same value-based tests.
 - Updated the service-worker cache to v13.
