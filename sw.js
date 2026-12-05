@@ -4,8 +4,6 @@ const APP_FILES = [
   './python-runner.js', './python-worker.js', './manifest.webmanifest',
   './assets/icon.svg',
   './assets/game-sprites/floor.png', './assets/game-sprites/wall.png',
-  './assets/game-sprites/hero-down-idle.png', './assets/game-sprites/hero-down-walk.png',
-  './assets/game-sprites/hero-side-idle.png', './assets/game-sprites/hero-side-walk.png',
   './assets/game-sprites/knight-down-idle.png', './assets/game-sprites/knight-down-walk.png',
   './assets/game-sprites/knight-side-idle.png', './assets/game-sprites/knight-side-walk.png',
   './assets/game-sprites/knight-up-idle.png', './assets/game-sprites/knight-up-walk.png',
