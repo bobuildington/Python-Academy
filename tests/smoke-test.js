@@ -94,7 +94,12 @@ assert.match(styles,/\.rpg-game-card,\.rpg-code-card\{display:contents\}/);
 assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bottom\)\)/);
 
   assert.equal(el('rpg-name').textContent,'First Steps');
-  assert.equal(el('rpg-speed').textContent,'Speed: 1×');\n  el('rpg-speed').listeners.click();\n  assert.equal(el('rpg-speed').textContent,'Speed: 2×');\n  assert.equal(el('rpg-speed')['aria-pressed'],'true');\n  el('rpg-speed').listeners.click();\n  assert.equal(el('rpg-speed').textContent,'Speed: 1×');
+  assert.equal(el('rpg-speed').textContent,'Speed: 1×');
+  el('rpg-speed').listeners.click();
+  assert.equal(el('rpg-speed').textContent,'Speed: 2×');
+  assert.equal(el('rpg-speed')['aria-pressed'],'true');
+  el('rpg-speed').listeners.click();
+  assert.equal(el('rpg-speed').textContent,'Speed: 1×');
   assert.equal(el('rpg-editor').value,'','The editor should start empty');
   el('rpg-editor').value=route.map(dir=>'move("'+dir+'")').join('\\n');
   await el('rpg-run').listeners.click();
