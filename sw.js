@@ -1,12 +1,18 @@
-const CACHE_NAME = 'python-academy-v32';
+const CACHE_NAME = 'python-academy-v33';
 const APP_FILES = [
   './', './index.html', './styles.css', './app.js', './rpg.js',
   './python-runner.js', './python-worker.js', './manifest.webmanifest',
   './assets/icon.svg',
   './assets/game-sprites/floor.png', './assets/game-sprites/wall.png',
-  './assets/game-sprites/hero-down-idle.png', './assets/game-sprites/hero-down-walk.png',
-  './assets/game-sprites/hero-side-idle.png', './assets/game-sprites/hero-side-walk.png',
-  './assets/game-sprites/hero-up-idle.png', './assets/game-sprites/hero-up-walk.png'
+  './assets/game-sprites/knight-down-idle.png', './assets/game-sprites/knight-down-walk.png',
+  './assets/game-sprites/knight-side-idle.png', './assets/game-sprites/knight-side-walk.png',
+  './assets/game-sprites/knight-up-idle.png', './assets/game-sprites/knight-up-walk.png',
+  './assets/game-sprites/ranger-down-idle.png', './assets/game-sprites/ranger-down-walk.png',
+  './assets/game-sprites/ranger-side-idle.png', './assets/game-sprites/ranger-side-walk.png',
+  './assets/game-sprites/ranger-up-idle.png', './assets/game-sprites/ranger-up-walk.png',
+  './assets/game-sprites/mage-down-idle.png', './assets/game-sprites/mage-down-walk.png',
+  './assets/game-sprites/mage-side-idle.png', './assets/game-sprites/mage-side-walk.png',
+  './assets/game-sprites/mage-up-idle.png', './assets/game-sprites/mage-up-walk.png'
 ];
 self.addEventListener('install', event => {
   self.skipWaiting();
