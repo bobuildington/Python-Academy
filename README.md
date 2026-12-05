@@ -134,3 +134,11 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Failed or timed-out quest runs now discard partial movement and collection output, preventing a failed run from changing the world or earning a reward.
 - Saved quest progress is checked for valid level indexes, completion entries, XP, gold and inventory values before the game loads it.
 - Added regression cases for partial output from timed-out code and malformed saved progress; updated the service-worker cache to v40.
+
+
+### v1.8 — clearer quest progression and Quick Insert
+
+- Replaced the duplicate early boss route with a third Foundations practice room, then placed the Foundations Boss after all three rooms with a distinct route.
+- Migrated saved quest indexes so unlocked levels and completions after room three continue to point to the same lessons.
+- Quick Insert now separates snippets onto their own lines while preserving useful cursor placement in starter templates.
+- Added regression coverage for line-separated inserts and updated the service-worker cache to v41.

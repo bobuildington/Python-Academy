@@ -9,7 +9,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v40/);
+assert.match(sw,/python-academy-v41/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png',...['knight','ranger','mage'].flatMap(c=>['down','side','up'].flatMap(d=>['idle','walk'].map(a=>c+'-'+d+'-'+a+'.png')))]) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
@@ -64,22 +64,25 @@ assert.match(rpg,/Route tip: the hero cannot pass through walls/);
 assert.match(rpg,/Change the words inside the quotes/);
 assert.match(rpg,/Logic & Data Boss/);
 assert.match(rpg,/if\s+has_key/);
-assert.match(rpg,/curriculumVersion:3/);
-for(const text of ['First Steps','Repeating Hall','Foundations Boss','The Gatekeeper','Message in a Bottle','The Switchback','Logic & Data Boss','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
+assert.match(rpg,/curriculumVersion:4/);
+assert.ok(rpg.indexOf('name:"The Crossroads"')<rpg.indexOf('name:"Foundations Boss"'),'The first boss should follow the three Foundations rooms');
+for(const text of ['First Steps','Repeating Hall','The Crossroads','Foundations Boss','The Gatekeeper','Message in a Bottle','The Switchback','Logic & Data Boss','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
   assert.ok(rpg.includes(text),'Missing RPG feature: '+text);
 }
 assert.match(app,/function expenseProjectPage\(\)/);
 assert.match(app,/function runCodingTests\(/);
 assert.ok(!rpg.includes('global has_key'),'Python collect() must not claim the key was picked up before the game validates its location');
 const els={};
+const quickInsertButtons=Object.fromEntries(['move','collect','say','for','if','variable','list','function'].map(kind=>[kind,{attrs:{'data-insert':kind},listeners:{},getAttribute(name){return this.attrs[name]||null},addEventListener(type,fn){this.listeners[type]=fn}}]));
+const directionButtons=['north','south','east','west'].map(direction=>({attrs:{'data-move-direction':direction},listeners:{},getAttribute(name){return this.attrs[name]||null},addEventListener(type,fn){this.listeners[type]=fn}}));
 function el(id){
   if(!els[id]) els[id]={
-    innerHTML:'',textContent:'',value:'',disabled:false,focus(){},
+    innerHTML:'',textContent:'',value:'',selectionStart:0,selectionEnd:0,disabled:false,focus(){},
     classList:{add(){},remove(){},toggle(){}},
     listeners:{},
     addEventListener(type,fn){this.listeners[type]=fn},
     setAttribute(name,value){this[name]=value},
-    querySelectorAll(){return[]},
+    querySelectorAll(selector){return selector==='[data-insert]'?Object.values(quickInsertButtons):selector==='[data-move-direction]'?directionButtons:[]},
     getContext(){return{fillRect(){},clearRect(){},drawImage(){},set fillStyle(v){},set strokeStyle(v){},set lineWidth(v){},set imageSmoothingEnabled(v){},strokeRect(){},beginPath(){},moveTo(){},lineTo(){},stroke(){}}}
   };
   return els[id];
@@ -151,6 +154,21 @@ assert.match(styles,/\.rpg-practice-lab\{order:9\}/,'Mobile flow should keep the
   el('rpg-speed').listeners.click();
   assert.equal(el('rpg-speed').textContent,'Speed: 1×');
   assert.equal(el('rpg-editor').value,'','The editor should start empty');
+  const editor=el('rpg-editor');
+  editor.value='move("north")';editor.selectionStart=editor.selectionEnd=editor.value.length;
+  quickInsertButtons.collect.listeners.click();
+  assert.equal(editor.value,'move("north")\ncollect()','Each inserted command should start on its own Python line');
+  assert.equal(editor.selectionStart,editor.value.length,'The caret should follow the newly inserted command');
+  editor.value='move("north")';editor.selectionStart=editor.selectionEnd=editor.value.length;
+  quickInsertButtons.move.listeners.click();directionButtons[0].listeners.click();
+  assert.equal(editor.value,'move("north")\nmove("north")','Movement shortcuts should append a separate command line');
+  editor.value='';editor.selectionStart=editor.selectionEnd=0;
+  quickInsertButtons.say.listeners.click();
+  assert.equal(editor.value,'say("")');
+  assert.equal(editor.selectionStart,5,'The say template should leave the caret inside its message quotes');
+  editor.value='';editor.selectionStart=editor.selectionEnd=0;
+  quickInsertButtons.variable.listeners.click();
+  assert.equal(editor.selectionStart,11,'The variable template should leave the caret inside its value quotes');
   el('rpg-editor').value=route.map(dir=>'move("'+dir+'")').join('\\n');
   await el('rpg-run').listeners.click();
   const afterTimeout=JSON.parse(storage.pythonAcademyRpg);
@@ -166,7 +184,7 @@ assert.match(styles,/\.rpg-practice-lab\{order:9\}/,'Mobile flow should keep the
   assert.equal(progress.xp,100);
   assert.equal(progress.gold,25);
   assert.match(el('rpg-status').textContent,/LEVEL CLEARED/);
-  assert.match(el('rpg-total').textContent,/1 \/ 8 levels/);
+  assert.match(el('rpg-total').textContent,/1 \/ 9 levels/);
   el('rpg-lab-panel').hidden=true; // The browser applies the markup's hidden attribute.
   el('rpg-lab-toggle').listeners.click();
   assert.equal(el('rpg-lab-panel').hidden,false,'Practice lab should open independently');
@@ -177,5 +195,5 @@ assert.match(styles,/\.rpg-practice-lab\{order:9\}/,'Mobile flow should keep the
   assert.equal(JSON.parse(storage.pythonAcademyRpg).xp,100,'Sandbox runs must not award quest XP');
   el('rpg-lab-clear').listeners.click();
   assert.equal(el('rpg-lab-editor').value,'','Practice lab clear button should empty its editor');
-  process.stdout.write('RPG tests passed: eight-level curriculum, mobile play layout, validated key helper, section boss requirements and simulated room completion/progression.\\n');
+  process.stdout.write('RPG tests passed: nine-level curriculum, mobile play layout, validated key helper, section boss requirements and simulated room completion/progression.\\n');
 })().catch(error=>{console.error(error);process.exitCode=1;});
