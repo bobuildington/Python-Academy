@@ -8,7 +8,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v24/);
+assert.match(sw,/python-academy-v25/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png','hero-down-idle.png','hero-down-walk.png','hero-side-idle.png','hero-side-walk.png','hero-up-idle.png','hero-up-walk.png']) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
@@ -18,6 +18,9 @@ assert.match(rpg,/rewardXp=100/);
 assert.match(rpg,/Brass Key/);
 assert.match(rpg,/rpg-character-sheet/);
 assert.match(rpg,/heroWalkingUntil/);
+assert.match(rpg,/MOVE_INTERVAL_MS=1000/);
+assert.match(rpg,/Playing moves · 1 step per second/);
+assert.match(rpg,/await new Promise\(resolve=>setTimeout\(resolve,MOVE_INTERVAL_MS\)\)/);
 assert.match(rpg,/requiresLoop:true/);
 assert.match(rpg,/requiresLogicData:true/);
 assert.match(rpg,/function explainPythonFailure/);
@@ -64,7 +67,7 @@ const context={
     getItem(key){return storage[key]||null},
     setItem(key,value){storage[key]=value}
   },
-  console,setTimeout,clearTimeout
+  console,setTimeout(fn){fn();return 0},clearTimeout
 };
 (async()=>{
   vm.runInNewContext(rpg,context);
