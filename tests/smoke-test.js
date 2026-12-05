@@ -27,6 +27,7 @@ const document = {
     return selector === '.nav' ? nav : [];
   }
 };
+const appSource = fs.readFileSync('app.js', 'utf8');
 const context = {
   document,
   window: {},
@@ -42,7 +43,7 @@ const context = {
   prompt() { return null }
 };
 
-vm.runInNewContext(fs.readFileSync('app.js', 'utf8'), context, { filename: 'app.js' });
+vm.runInNewContext(appSource, context, { filename: 'app.js' });
 assert.match(elements.content.innerHTML, /Learn Python\./, 'dashboard should render at startup');
 assert.doesNotMatch(elements.content.innerHTML, /STARTUP ERROR/, 'dashboard must not show startup error');
 
@@ -56,4 +57,12 @@ for (const page of navPages) {
 }
 
 assert.match(elements.content.innerHTML, /Progress|awards/i);
+const challengeButton = nav.find(item => item.dataset.page === 'challenges');
+challengeButton.onclick();
+assert.match(elements.content.innerHTML, /Both versions pass the same tests/, 'semicolon explanation should render');
+assert.doesNotMatch(elements.content.innerHTML, /<\/div>\}/, 'challenge view should not contain a stray template brace');
+assert.match(elements.content.innerHTML, /Semicolon or no semicolon\?/, 'semicolon explanation should render');
+assert.match(elements.content.innerHTML, /return a \+ b;/, 'semicolon example should render');
+assert.match(elements.content.innerHTML, /return a \+ b/, 'plain return example should render');
+assert.match(appSource, /assert add_numbers\(2\.5, 1\.5\) == 4\.0/, 'decimal add_numbers test should be present in challenge definition');
 process.stdout.write('Startup smoke test passed: dashboard and all 8 navigation views rendered.\\n');
