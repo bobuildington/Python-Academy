@@ -1,36 +1,16 @@
 name: Validate Python Academy
-
 on:
   push:
     branches: [main]
-    paths:
-      - 'app.js'
-      - 'index.html'
-      - 'styles.css'
-      - 'sw.js'
-      - 'python-*.js'
-      - 'manifest.webmanifest'
-      - '.github/workflows/validate.yml'
+    paths: ['app.js','rpg.js','index.html','styles.css','sw.js','python-*.js','manifest.webmanifest','.github/workflows/validate.yml','tests/**']
   pull_request:
-    paths:
-      - 'app.js'
-      - 'index.html'
-      - 'styles.css'
-      - 'sw.js'
-      - 'python-*.js'
-      - 'manifest.webmanifest'
-      - '.github/workflows/validate.yml'
+    paths: ['app.js','rpg.js','index.html','styles.css','sw.js','python-*.js','manifest.webmanifest','.github/workflows/validate.yml','tests/**']
   workflow_dispatch:
-
-# Keep only the newest validation for a branch/PR. Superseded queued or running
-# checks are cancelled instead of accumulating behind newer commits.
 concurrency:
   group: academy-validation-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
-
 permissions:
   contents: read
-
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -43,12 +23,13 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check rpg.js
           node --check python-runner.js
           node --check python-worker.js
           node --check sw.js
-      - name: Smoke-test dashboard and navigation rendering
+      - name: Smoke-test RPG and retained learning engine
         run: node tests/smoke-test.js
       - name: Validate application metadata and runtime wiring
         run: |
-          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest', 'utf8'))"
-          node -e "const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); const sw=fs.readFileSync('sw.js','utf8'); for (const file of ['python-runner.js','python-worker.js']) if (!html.includes(file) && !sw.includes(file)) throw new Error('Missing runtime file: '+file); if (!/python-academy-v\\d+/.test(sw)) throw new Error('Service worker cache version is missing'); if (!sw.includes('python-academy-v15')) throw new Error('Service worker cache version does not match v1.5');"
+          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
+          node -e "const fs=require('fs');const html=fs.readFileSync('index.html','utf8');const sw=fs.readFileSync('sw.js','utf8');for(const f of ['rpg.js','python-runner.js','python-worker.js'])if(!html.includes(f)&&!sw.includes(f))throw Error('Missing runtime file '+f);if(!sw.includes('python-academy-v16'))throw Error('Service worker cache version mismatch')"
