@@ -8,12 +8,15 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v31/);
+assert.match(sw,/python-academy-v32/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png','hero-down-idle.png','hero-down-walk.png','hero-side-idle.png','hero-side-walk.png','hero-up-idle.png','hero-up-walk.png']) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
 assert.match(rpg,/heroSprites/);
 assert.match(rpg,/renderHud/);
+assert.doesNotMatch(rpg,/shell\.dataset\s*=/,"Display settings must not assign to the read-only dataset property");
+assert.match(rpg,/shell\.setAttribute\(\"data-text-size\",displaySettings\.textSize\)/);
+assert.match(rpg,/shell\.setAttribute\(\"data-game-view\",displaySettings\.gameView\)/);
 assert.match(rpg,/rewardXp=100/);
 assert.match(rpg,/Brass Key/);
 assert.match(rpg,/rpg-character-sheet/);
@@ -76,6 +79,8 @@ const context={
 (async()=>{
   vm.runInNewContext(rpg,context);
   assert.match(el('content').innerHTML,/PYTHON QUEST/);
+  assert.equal(el('content')['data-text-size'],'large','Display settings should initialize without throwing');
+  assert.equal(el('content')['data-game-view'],'large','Game view setting should initialize');
   assert.match(el('content').innerHTML,/rpg-scene/);
   assert.match(el('content').innerHTML,/rpg-editor/);
 const markup=el('content').innerHTML;
