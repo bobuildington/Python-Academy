@@ -14,7 +14,9 @@ for(const asset of ['floor.png','wall.png',...['knight','ranger','mage'].flatMap
 assert.match(credits,/CraftPix/);
 assert.match(rpg,/heroSprites/);
 assert.match(rpg,/activeHeroClass="knight"/);
-assert.match(rpg,/HERO_CLASSES=.*ranger:.*advanced:true.*mage:.*advanced:true/);
+assert.match(rpg,/knight:\{name:"Knight",spritePrefix:"ranger",advanced:false\}/);
+assert.match(rpg,/ranger:\{name:"Ranger",spritePrefix:"knight",advanced:true\}/);
+assert.match(rpg,/mage:\{name:"Mage",spritePrefix:"mage",advanced:true\}/);
 assert.match(rpg,/renderHud/);
 assert.doesNotMatch(rpg,/shell\.dataset\s*=/,"Display settings must not assign to the read-only dataset property");
 assert.match(rpg,/shell\.setAttribute\(\"data-text-size\",displaySettings\.textSize\)/);
