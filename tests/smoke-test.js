@@ -8,7 +8,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v27/);
+assert.match(sw,/python-academy-v28/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png','hero-down-idle.png','hero-down-walk.png','hero-side-idle.png','hero-side-walk.png','hero-up-idle.png','hero-up-walk.png']) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
