@@ -12,7 +12,11 @@ assert.match(sw,/python-academy-v21/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png','hero-down-idle.png','hero-down-walk.png','hero-side-idle.png','hero-side-walk.png','hero-up-idle.png','hero-up-walk.png']) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
-assert.match(rpg,/heroSprites/);\nassert.match(rpg,/renderHud/);\nassert.match(rpg,/rewardXp=100/);\nassert.match(rpg,/Brass Key/);\nassert.match(rpg,/rpg-character-sheet/);
+assert.match(rpg,/heroSprites/);
+assert.match(rpg,/renderHud/);
+assert.match(rpg,/rewardXp=100/);
+assert.match(rpg,/Brass Key/);
+assert.match(rpg,/rpg-character-sheet/);
 assert.match(rpg,/heroWalkingUntil/);
 for(const text of ['First Steps','Repeating Hall','The Gatekeeper','Message in a Bottle','The Switchback','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
   assert.ok(rpg.includes(text),'Missing RPG feature: '+text);
@@ -72,7 +76,9 @@ assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bo
   await el('rpg-run').listeners.click();
   const progress=JSON.parse(storage.pythonAcademyRpg);
   assert.deepEqual(Array.from(progress.completed),[0]);
-  assert.equal(progress.unlocked,1);\n  assert.equal(progress.xp,100);\n  assert.equal(progress.gold,25);
+  assert.equal(progress.unlocked,1);
+  assert.equal(progress.xp,100);
+  assert.equal(progress.gold,25);
   assert.match(el('rpg-status').textContent,/LEVEL CLEARED/);
   assert.match(el('rpg-total').textContent,/1 \/ 6 levels/);
   process.stdout.write('RPG tests passed: six-level curriculum, mobile play layout, validated key helper and simulated room completion/progression.\\n');
