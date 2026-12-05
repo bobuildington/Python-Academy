@@ -157,3 +157,6 @@ body{background:#111b1d;color:#e9e6d9;font-family:Inter,system-ui,sans-serif}.si
  .rpg-shell[data-text-size="large"] .rpg-brief p,.rpg-shell[data-text-size="large"] .rpg-tip,.rpg-shell[data-text-size="large"] .rpg-hint{font-size:13px}
  .rpg-shell[data-text-size="extra"] .rpg-brief p,.rpg-shell[data-text-size="extra"] .rpg-tip,.rpg-shell[data-text-size="extra"] .rpg-hint{font-size:14px;line-height:1.7}
 }
+
+/* Progressive Python tutor hints */
+.rpg-hint p{margin:5px 0 8px;color:#c2cfbf;font-size:inherit;line-height:1.6}.rpg-hint button{min-height:36px;padding:7px 11px;border:1px solid #a78c55;border-radius:6px;background:#34483e;color:#f0d99a;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer}.rpg-hint button:disabled{opacity:.55;cursor:default}.rpg-tutor-feedback{margin:8px 18px 0;padding:9px 11px;border-left:3px solid #8ba58a;border-radius:3px;background:#24342f;color:#c5d5c4;font-size:11px;line-height:1.55}.rpg-tutor-feedback:empty{display:none}@media(max-width:560px){.rpg-tutor-feedback{margin-left:13px;margin-right:13px}}
