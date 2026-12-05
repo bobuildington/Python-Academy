@@ -43,7 +43,6 @@ const context = {
   prompt() { return null }
 };
 
-const appSource = fs.readFileSync('app.js', 'utf8');
 vm.runInNewContext(appSource, context, { filename: 'app.js' });
 assert.match(elements.content.innerHTML, /Learn Python\./, 'dashboard should render at startup');
 assert.doesNotMatch(elements.content.innerHTML, /STARTUP ERROR/, 'dashboard must not show startup error');
