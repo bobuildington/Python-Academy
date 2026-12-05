@@ -1,4 +1,4 @@
-# Python Academy
+# Python Academy — Python Quest
 
 A mobile-first, static Python learning application designed for GitHub Pages.
 
