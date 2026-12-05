@@ -10,7 +10,7 @@ A mobile-first, static Python learning application designed for GitHub Pages.
 - A 10-second execution limit, worker restart for timed-out programs, and a 200,000-character output cap.
 - Searchable reference for built-in functions, common methods and standard-library modules.
 - Beginner function tests demonstrate that an optional trailing semicolon does not change a return value; the add_numbers challenge covers positive, negative and decimal inputs.
-- Expanded knowledge quiz, answer-checked lesson exercises, and a browser-based coding lab with 9 challenges, automated test cases and automatically saved solution drafts;
+- Expanded knowledge quiz, answer-checked lesson exercises, and a browser-based coding lab with 14 challenges, including 5 debugging exercises, automated test cases and automatically saved solution drafts;
 - Six guided projects with persistent checklists; the Inventory CSV Checker includes a five-checkpoint interactive course with editable code, Pyodide tests, autosaved drafts and XP rewards.
 - Project-course drafts and checkpoint completions are included in progress backups.
 - Local progress storage and a network-first service worker that refreshes app files while retaining an offline cache. Saved progress is type-checked before use so damaged browser storage cannot silently break startup.
@@ -102,3 +102,11 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Expanded the Add two numbers challenge with decimal and negative-number test cases.
 - Added a beginner explanation showing that both `return a + b` and `return a + b;` pass the same value-based tests.
 - Updated the service-worker cache to v13.
+
+
+### v1.4 — practical debugging practice
+
+- Expanded the coding challenge lab to 14 exercises with five dedicated debugging scenarios.
+- Added realistic bugs involving early returns, empty-input division, overwritten counters, mutating a list during iteration and unsafe numeric conversion.
+- Each debugging exercise includes a starter program, focused hint and automated edge-case tests; drafts and completion tracking use the existing progress system.
+- Updated the service-worker cache to v14.
