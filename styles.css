@@ -115,3 +115,9 @@ body{background:#111b1d;color:#e9e6d9;font-family:Inter,system-ui,sans-serif}.si
 
 /* Character progression and quest journal */
 .rpg-character-sheet{max-width:1280px;margin:0 auto 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.rpg-stat{min-width:0;padding:12px 14px;border:1px solid #d7c58a35;border-radius:9px;background:linear-gradient(145deg,#263a34,#1b2b29)}.rpg-stat>span,.rpg-stat>b,.rpg-stat>small{display:block}.rpg-stat>span{font-size:9px;letter-spacing:1.4px;color:#d8bd77;font-weight:800}.rpg-stat>b{margin:5px 0 2px;color:#f0e4c5;font:700 19px Georgia;overflow-wrap:anywhere}.rpg-stat>small{font-size:9px;color:#9eafa0;line-height:1.4}@media(max-width:560px){.rpg-character-sheet{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}.rpg-stat{padding:10px 11px}.rpg-stat>b{font-size:17px}.rpg-stat>small{font-size:9px}}
+
+/* Curriculum section labels and boss assessment styling */
+.rpg-section-label{grid-column:1/-1;padding:5px 2px 1px;color:#d8bd77;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.rpg-level-btn.boss{border-color:#d7bd7655;background:#302f27}
+.rpg-level-btn.boss.active{border-color:#e7c77c;background:#49402b}
+.rpg-level-btn.boss>span{background:#725b2e;color:#f4dfa1}
