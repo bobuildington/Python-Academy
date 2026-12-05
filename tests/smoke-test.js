@@ -50,7 +50,7 @@ assert.match(rpg,/const HINT_STEPS=/,'Each level should have three progressive t
 assert.match(rpg,/Show next hint/,'Learners should be able to reveal hints gradually');
 assert.match(rpg,/function tutorFeedback/,'Failed runs should receive contextual tutor feedback');
 assert.ok(rpg.includes('class="rpg-quick-tools"'),'Editor should show the quick-insert toolbar');
-assert.ok(rpg.includes('data-direction="north"'),'Movement shortcut should offer direction choices');
+assert.ok(rpg.includes('data-move-direction="north"'),'Movement shortcut should offer direction choices');
 assert.ok(rpg.includes('function insertAtCursor'),'Quick inserts should preserve and update the editor cursor');
 assert.ok(rpg.includes('data-insert="function"'),'Function template should be available');
 assert.match(rpg,/rpg-tutor-feedback/,'Tutor feedback should have a dedicated accessible display');
