@@ -87,7 +87,8 @@ assert.ok(!rpg.slice(0,rpg.indexOf('name:"Repeating Hall"')).includes('for step 
 assert.ok(rpg.includes('for step in range(3)'),'Second level lesson must demonstrate a range() loop');
 assert.ok(rpg.includes('#E##########'),'Second level exit must sit at the end of the narrow wall-guided corridor');
 assert.ok(rpg.includes('##########.#'),'Second level vertical turns must be bounded by walls');
-assert.ok(rpg.includes('The walls form one continuous corridor'),'Second level hint should guide without revealing the route');\nassert.ok(rpg.includes('rect(px+2,py+5,44,10,\"#a4b49d\")'),'Walls must have a high-contrast raised top edge');
+assert.ok(rpg.includes('The walls form one continuous corridor'),'Second level hint should guide without revealing the route');
+assert.ok(rpg.includes('rect(px+2,py+5,44,10,\"#a4b49d\")'),'Walls must have a high-contrast raised top edge');
 const styles=fs.readFileSync('styles.css','utf8');
 assert.match(styles,/\.rpg-game-card,\.rpg-code-card\{display:contents\}/);
 assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bottom\)\)/);
