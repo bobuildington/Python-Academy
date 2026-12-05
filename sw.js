@@ -1,37 +1,24 @@
-const CACHE_NAME = 'python-academy-v15';
+const CACHE_NAME = 'python-academy-v16';
 const APP_FILES = [
-  './',
-  './index.html',
-  './styles.css',
-  './app.js',
-  './python-runner.js',
-  './python-worker.js',
-  './manifest.webmanifest',
+  './', './index.html', './styles.css', './app.js', './rpg.js',
+  './python-runner.js', './python-worker.js', './manifest.webmanifest',
   './assets/icon.svg'
 ];
-
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
 });
-
 self.addEventListener('activate', event => {
-  event.waitUntil(
-    self.clients.claim().then(() =>
-      caches.keys().then(keys =>
-        Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
-      )
-    )
-  );
+  event.waitUntil((async () => {
+    await self.clients.claim();
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)));
+  })());
 });
-
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  const requestUrl = new URL(event.request.url);
-  if (requestUrl.origin !== self.location.origin) return;
-
-  // Network-first prevents a previously cached broken/stale app shell from
-  // masking a newer deployment. Cached files remain the offline fallback.
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cached = await caches.match(event.request);
     try {
@@ -44,13 +31,9 @@ self.addEventListener('fetch', event => {
     } catch {
       if (cached) return cached;
       if (event.request.mode === 'navigate') {
-        const fallback = await caches.match('./index.html');
-        if (fallback) return fallback;
+        return (await caches.match('./index.html')) || new Response('Offline', { status: 503 });
       }
-      return new Response('This resource is unavailable offline.', {
-        status: 503,
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-      });
+      return new Response('Unavailable offline', { status: 503 });
     }
   })());
 });
