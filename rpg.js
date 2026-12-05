@@ -60,16 +60,16 @@ function renderLevels(){let lastSection="";$("rpg-levels").innerHTML=levels.map(
 function load(i){if(i>unlocked||i<0||i>=levels.length)return;current=i;player=level().start.slice();hasKey=inventory.includes("Brass Key");heroFacing="down";heroWalkingUntil=0;save();$("rpg-number").textContent=("0"+(i+1)).slice(-2);$("rpg-name").textContent=level().name;$("rpg-area").textContent=level().area+" · "+level().skill;$("rpg-task").textContent=level().task;$("rpg-intro").textContent=level().intro;$("rpg-lesson").textContent=level().lesson;$("rpg-editor").value=level().sample;$("rpg-hint").innerHTML="<b>Need a hint?</b> "+level().hint;$("rpg-concept").textContent=level().skill;$("rpg-status").textContent=completed.includes(i)?"CLEARED":"READY";$("rpg-status").classList.toggle("cleared",completed.includes(i));$("rpg-output").textContent="Room reset. Your hero is ready.";$("rpg-total").textContent="⚔ "+completed.length+" / "+levels.length+" levels";renderLevels();draw()}
 function explainPythonFailure(errorText,outputText=""){
 const raw=String(errorText||"").trim();
-const trace=String(outputText||"").split(/\\r?\\n/).filter(line=>/^(?:SyntaxError|IndentationError|NameError|TypeError|ValueError|IndexError|KeyError|ZeroDivisionError|AttributeError|ImportError|ModuleNotFoundError|RecursionError):/.test(line.trim())).pop();
-const message=(trace||raw).replace(/^Traceback[\\s\\S]*?\\n(?=[A-Za-z]+Error:)/,"").trim();
+const trace=String(outputText||"").split(/\r?\n/).filter(line=>/^(?:SyntaxError|IndentationError|NameError|TypeError|ValueError|IndexError|KeyError|ZeroDivisionError|AttributeError|ImportError|ModuleNotFoundError|RecursionError):/.test(line.trim())).pop();
+const message=(trace||raw).replace(/^Traceback[\s\S]*?\n(?=[A-Za-z]+Error:)/,"").trim();
 const type=(message.match(/^([A-Za-z]+Error):/)||[])[1]||"";
-const detail=message.replace(/^[A-Za-z]+Error:\\s*/,"").replace(/\\s*\\(<your code>, line \\d+\\)/,"").trim();
+const detail=message.replace(/^[A-Za-z]+Error:\s*/,"").replace(/\s*\(<your code>, line \d+\)/,"").trim();
 const guidance={
 SyntaxError:"Python could not understand the code's structure. Check matching quotes and parentheses, colons at the end of if/for/def lines, and spelling of Python keywords.",
 IndentationError:"The spaces at the start of a line do not match the code block. Use four spaces for each level, and keep the lines inside a loop, if, or function aligned.",
 NameError:"Python found a name that has not been defined. Check spelling and capitalization, and make sure you assign a value before using the variable.",
 TypeError:"An operation received a kind of value it cannot use. Check whether you are mixing text and numbers, or passing the wrong kind of value to a function.",
-ValueError:"Python received a value in an unexpected format. Check the value you supplied and whether the function expects a direction, number, or other specific format.",
+ValueError:"Python received a value in an unexpected format. Check the value you supplied and whether the function expects a direction, number, or other specific value.",
 IndexError:"Your code tried to access a list position that does not exist. Remember that list positions start at 0 and the last position is one less than the list length.",
 ZeroDivisionError:"Your code tried to divide by zero. Check the denominator before dividing.",
 AttributeError:"That value does not have the method or attribute you called. Check the value's type and the exact method name.",
