@@ -27,6 +27,7 @@ const document = {
     return selector === '.nav' ? nav : [];
   }
 };
+const appSource = fs.readFileSync('app.js', 'utf8');
 const context = {
   document,
   window: {},
