@@ -9,7 +9,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v37/);
+assert.match(sw,/python-academy-v38/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png',...['knight','ranger','mage'].flatMap(c=>['down','side','up'].flatMap(d=>['idle','walk'].map(a=>c+'-'+d+'-'+a+'.png')))]) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
@@ -54,6 +54,9 @@ assert.ok(rpg.includes('data-move-direction="north"'),'Movement shortcut should 
 assert.ok(rpg.includes('function insertAtCursor'),'Quick inserts should preserve and update the editor cursor');
 assert.ok(rpg.includes('data-insert="function"'),'Function template should be available');
 assert.match(rpg,/rpg-tutor-feedback/,'Tutor feedback should have a dedicated accessible display');
+assert.match(rpg,/PYTHON PRACTICE LAB/,'A separate Python sandbox should be available');
+assert.match(rpg,/window\.PythonRunner\.run\(\{code:source,timeoutMs:5000\}\)/,'Practice code should use the isolated Python worker with a short timeout');
+assert.match(rpg,/Practice run complete/,'The practice lab should report completion');
 assert.match(rpg,/IndentationError/);
 assert.match(rpg,/NameError/);
 assert.match(rpg,/SyntaxError/);
@@ -90,7 +93,7 @@ const context={
   document,
   window:{PythonRunner:{
     subscribe(fn){fn('ready')},
-    async run(){return{status:'ok',output:movementOutput}}
+    async run({code}){return{status:'ok',output:code.includes('sandbox')?'sandbox output':movementOutput}}
   }},
   localStorage:{
     getItem(key){return storage[key]||null},
@@ -147,5 +150,14 @@ assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bo
   assert.equal(progress.gold,25);
   assert.match(el('rpg-status').textContent,/LEVEL CLEARED/);
   assert.match(el('rpg-total').textContent,/1 \/ 8 levels/);
+  el('rpg-lab-toggle').listeners.click();
+  assert.equal(el('rpg-lab-panel').hidden,false,'Practice lab should open independently');
+  el('rpg-lab-editor').value='print("sandbox")';
+  await el('rpg-lab-run').listeners.click();
+  assert.equal(el('rpg-lab-output').textContent,'sandbox output','Practice lab should display Python output');
+  assert.equal(el('rpg-lab-status').textContent,'Practice run complete');
+  assert.equal(JSON.parse(storage.pythonAcademyRpg).xp,100,'Sandbox runs must not award quest XP');
+  el('rpg-lab-clear').listeners.click();
+  assert.equal(el('rpg-lab-editor').value,'','Practice lab clear button should empty its editor');
   process.stdout.write('RPG tests passed: eight-level curriculum, mobile play layout, validated key helper, section boss requirements and simulated room completion/progression.\\n');
 })().catch(error=>{console.error(error);process.exitCode=1;});
