@@ -142,3 +142,13 @@ Lesson completion, notes, theme, and bookmarks are stored in this browser's loca
 - Migrated saved quest indexes so unlocked levels and completions after room three continue to point to the same lessons.
 - Quick Insert now separates snippets onto their own lines while preserving useful cursor placement in starter templates.
 - Added regression coverage for line-separated inserts and updated the service-worker cache to v41.
+
+
+### v1.9 — expanded mobile-first Python Quest
+
+- Expanded Python Quest from 9 to 16 levels, adding arithmetic, comparisons, dictionaries, function parameters and return values, while loops, exception handling and a combined mastery boss. The original foundations boss still follows its three practice rooms.
+- Reframed the earlier function level as a workshop so the mastery boss is the quest finale.
+- Added concept checks so the new rooms require the Python structures they teach, alongside reaching the stairs.
+- Aligned tutor hints one-to-one with all 16 levels and added a runtime alignment guard.
+- Added a compact, expandable mobile level picker with a count of cleared quests and a scrollable level list.
+- Migrated saved quest progress around the inserted arithmetic level and updated the service-worker cache to v42.

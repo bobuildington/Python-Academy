@@ -9,7 +9,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v41/);
+assert.match(sw,/python-academy-v42/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png',...['knight','ranger','mage'].flatMap(c=>['down','side','up'].flatMap(d=>['idle','walk'].map(a=>c+'-'+d+'-'+a+'.png')))]) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
@@ -41,7 +41,7 @@ assert.match(rpg,/requiresListIteration:true/);
 assert.match(rpg,/requiresFunction:true/);
 assert.match(rpg,/Message check:/);
 assert.match(rpg,/Switchback check:/);
-assert.match(rpg,/Final Trial check:/);
+assert.match(rpg,/Function Workshop check:/);
 assert.match(rpg,/function codeBlockContains/);
 assert.match(rpg,/put the escape movement inside the if has_key: block/);
 assert.match(rpg,/requiresLogicData:true/);
@@ -64,9 +64,9 @@ assert.match(rpg,/Route tip: the hero cannot pass through walls/);
 assert.match(rpg,/Change the words inside the quotes/);
 assert.match(rpg,/Logic & Data Boss/);
 assert.match(rpg,/if\s+has_key/);
-assert.match(rpg,/curriculumVersion:4/);
+assert.match(rpg,/curriculumVersion:5/);
 assert.ok(rpg.indexOf('name:"The Crossroads"')<rpg.indexOf('name:"Foundations Boss"'),'The first boss should follow the three Foundations rooms');
-for(const text of ['First Steps','Repeating Hall','The Crossroads','Foundations Boss','The Gatekeeper','Message in a Bottle','The Switchback','Logic & Data Boss','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
+for(const text of ['First Steps','Repeating Hall','The Crossroads','Foundations Boss','The Number Forge','The Gatekeeper','Message in a Bottle','The Switchback','Logic & Data Boss','Function Workshop','The Boolean Bridge','The Dictionary Archive','The Parameter Tower','The Clockwork Loop','The Error Bridge','Python Quest Champion','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
   assert.ok(rpg.includes(text),'Missing RPG feature: '+text);
 }
 assert.match(app,/function expenseProjectPage\(\)/);
@@ -184,7 +184,7 @@ assert.match(styles,/\.rpg-practice-lab\{order:9\}/,'Mobile flow should keep the
   assert.equal(progress.xp,100);
   assert.equal(progress.gold,25);
   assert.match(el('rpg-status').textContent,/LEVEL CLEARED/);
-  assert.match(el('rpg-total').textContent,/1 \/ 9 levels/);
+  assert.match(el('rpg-total').textContent,/1 \/ 16 levels/);
   el('rpg-lab-panel').hidden=true; // The browser applies the markup's hidden attribute.
   el('rpg-lab-toggle').listeners.click();
   assert.equal(el('rpg-lab-panel').hidden,false,'Practice lab should open independently');
@@ -195,5 +195,5 @@ assert.match(styles,/\.rpg-practice-lab\{order:9\}/,'Mobile flow should keep the
   assert.equal(JSON.parse(storage.pythonAcademyRpg).xp,100,'Sandbox runs must not award quest XP');
   el('rpg-lab-clear').listeners.click();
   assert.equal(el('rpg-lab-editor').value,'','Practice lab clear button should empty its editor');
-  process.stdout.write('RPG tests passed: nine-level curriculum, mobile play layout, validated key helper, section boss requirements and simulated room completion/progression.\\n');
+  process.stdout.write('RPG tests passed: sixteen-level curriculum, mobile play layout, validated key helper, section boss requirements and simulated room completion/progression.\\n');
 })().catch(error=>{console.error(error);process.exitCode=1;});
