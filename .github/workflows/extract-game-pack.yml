@@ -1,4 +1,4 @@
-name: Extract uploaded roguelike asset pack
+name: Prepare game sprites from uploaded pack
 on:
   push:
     branches: [feature/import-roguelike-pack]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: write
 jobs:
-  extract:
+  prepare:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -18,24 +18,29 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y unar
-      - name: Extract archive and inspect contents
+      - name: Extract and keep only game-integrated sprites
         run: |
           mkdir -p "$RUNNER_TEMP/roguelike-pack"
-          unar -o "$RUNNER_TEMP/roguelike-pack" "free-top-down-roguelike-game-kit-pixel-art.rar" || echo "Archive has a few unreadable entries; preserving successfully extracted files."
-          echo "Extracted file count:"
-          find "$RUNNER_TEMP/roguelike-pack" -type f | wc -l
-          echo "Pack contents:"
-          find "$RUNNER_TEMP/roguelike-pack" -type f | sort | head -300
-          echo "License/readme candidates:"
-          find "$RUNNER_TEMP/roguelike-pack" -type f | grep -Ei '(^|/)(license|licence|readme|credits|terms)(\\.|$)' || true
-      - name: Preserve extracted files on this development branch
+          unar -o "$RUNNER_TEMP/roguelike-pack" "free-top-down-roguelike-game-kit-pixel-art.rar" || echo "Some optional archive entries were unreadable."
+          PACK="$RUNNER_TEMP/roguelike-pack/free-top-down-roguelike-game-kit-pixel-art"
+          mkdir -p assets/game-sprites
+          cp "$PACK/1 Characters/1/D_Idle.png" assets/game-sprites/hero-down-idle.png
+          cp "$PACK/1 Characters/1/D_Walk.png" assets/game-sprites/hero-down-walk.png
+          cp "$PACK/1 Characters/1/S_Idle.png" assets/game-sprites/hero-side-idle.png
+          cp "$PACK/1 Characters/1/S_Walk.png" assets/game-sprites/hero-side-walk.png
+          cp "$PACK/1 Characters/1/U_Idle.png" assets/game-sprites/hero-up-idle.png
+          cp "$PACK/1 Characters/1/U_Walk.png" assets/game-sprites/hero-up-walk.png
+          cp "$PACK/2 Dungeon Tileset/1 Tiles/Tile_07.png" assets/game-sprites/floor.png
+          cp "$PACK/2 Dungeon Tileset/1 Tiles/Tile_03.png" assets/game-sprites/wall.png
+          rm -rf assets/roguelike-pack
+          echo "Integrated sprites:"
+          find assets/game-sprites -type f -printf '%f %s bytes\n' | sort
+      - name: Commit game-ready sprites
         run: |
-          mkdir -p assets/roguelike-pack
-          cp -a "$RUNNER_TEMP/roguelike-pack/." assets/roguelike-pack/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/roguelike-pack
+          git add -A assets/roguelike-pack assets/game-sprites
           if ! git diff --cached --quiet; then
-            git commit -m "Extract uploaded roguelike game pack"
+            git commit -m "Prepare selected game sprites for Python Quest"
             git push
           fi
