@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths-ignore:
       - 'assets/_preview/**'
+      - 'assets/game-sprites/knight-*.png'
+      - 'assets/game-sprites/ranger-*.png'
+      - 'assets/game-sprites/mage-*.png'
 permissions:
   contents: write
 jobs:
@@ -37,9 +40,19 @@ jobs:
               d.text((x-12,y+130),label,fill='white')
           out=Path('assets/_preview');out.mkdir(parents=True,exist_ok=True)
           sheet.save(out/'craftpix-characters.png')
+          # Copy only the integrated character animation strips, not the full asset pack.
+          sprite_out=Path('assets/game-sprites')
+          classes={'1':'knight','2':'ranger','3':'mage'}
+          for n,klass in classes.items():
+              for direction,source_direction in (('down','D'),('side','S'),('up','U')):
+                  for action in ('Idle','Walk'):
+                      source=root/n/f'{source_direction}_{action}.png'
+                      image=Image.open(source).convert('RGBA')
+                      image.save(sprite_out/f'{klass}-{direction}-{action.lower()}.png')
+                      print(f'{klass}-{direction}-{action.lower()}: {image.width}x{image.height}')
           PY
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add assets/_preview/craftpix-characters.png
-          git commit -m "Add temporary CraftPix character preview"
+          git add assets/_preview/craftpix-characters.png assets/game-sprites/knight-*.png assets/game-sprites/ranger-*.png assets/game-sprites/mage-*.png
+          git commit -m "Add original Knight and advanced class sprites"
           git push
