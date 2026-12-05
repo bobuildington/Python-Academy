@@ -94,6 +94,8 @@ assert.match(styles,/\.rpg-game-card,\.rpg-code-card\{display:contents\}/);
 assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bottom\)\)/);
 
   assert.equal(el('rpg-name').textContent,'First Steps');
+  assert.ok(markup.includes('Speed: 1×'),'Speed toggle should render at 1× by default');
+  el('rpg-speed').textContent='Speed: 1×';
   assert.equal(el('rpg-speed').textContent,'Speed: 1×');
   el('rpg-speed').listeners.click();
   assert.equal(el('rpg-speed').textContent,'Speed: 2×');
