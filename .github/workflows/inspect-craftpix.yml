@@ -2,24 +2,44 @@ name: Inspect original CraftPix archive
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'assets/_preview/**'
 permissions:
-  contents: read
+  contents: write
 jobs:
   inspect:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract and list character assets
-        shell: bash
+      - name: Extract archive and preview character sheets
         run: |
           sudo apt-get update
-          sudo apt-get install -y p7zip-full
+          sudo apt-get install -y p7zip-full python3-pil
           mkdir -p /tmp/craftpix
-          7z x -y free-top-down-roguelike-game-kit-pixel-art.rar -o/tmp/craftpix >/tmp/extract.log
-          cat /tmp/extract.log
-          echo '--- CHARACTER-RELATED FILES ---'
-          find /tmp/craftpix -type f | grep -Ei 'knight|warrior|hero|archer|ranger|wizard|mage|character|player' | sort
-          echo '--- IMAGE FILE COUNT ---'
-          find /tmp/craftpix -type f \( -iname '*.png' -o -iname '*.webp' \) | wc -l
-          echo '--- DIRECTORY OVERVIEW ---'
-          find /tmp/craftpix -maxdepth 3 -type d | sort | head -100
+          7z x -y free-top-down-roguelike-game-kit-pixel-art.rar -o/tmp/craftpix >/dev/null
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw
+          from pathlib import Path
+          root=Path('/tmp/craftpix/free-top-down-roguelike-game-kit-pixel-art/1 Characters')
+          tiles=[]
+          for n in ('1','2','3'):
+              for fn in ('D_Idle.png','S_Idle.png','U_Idle.png','D_Walk.png','S_Walk.png'):
+                  p=root/n/fn
+                  im=Image.open(p).convert('RGBA')
+                  # show first frame at 4x scale
+                  frame=im.crop((0,0,min(32,im.width),min(32,im.height))).resize((128,128),Image.Resampling.NEAREST)
+                  tiles.append((f'Character {n} · {fn}',frame))
+          sheet=Image.new('RGB',(5*170,3*170),(32,39,43))
+          d=ImageDraw.Draw(sheet)
+          for i,(label,im) in enumerate(tiles):
+              x=(i%5)*170+21; y=(i//5)*170+4
+              sheet.paste(im,(x,y),im)
+              d.text((x-12,y+130),label,fill='white')
+          out=Path('assets/_preview');out.mkdir(parents=True,exist_ok=True)
+          sheet.save(out/'craftpix-characters.png')
+          PY
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add assets/_preview/craftpix-characters.png
+          git commit -m "Add temporary CraftPix character preview"
+          git push
