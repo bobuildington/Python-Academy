@@ -53,6 +53,7 @@ const context={
 const markup=el('content').innerHTML;
 assert.ok(markup.indexOf('class="rpg-scene-wrap"')<markup.indexOf('class="rpg-actions"'),'Run controls must follow the game display');
 assert.ok(markup.indexOf('class="rpg-actions"')<markup.indexOf('id="rpg-editor"'),'Run controls must be positioned before the editor in the play flow');
+assert.ok(markup.indexOf('class="rpg-actions"')<markup.indexOf('class="rpg-mobile-controls"'),'Run controls must sit immediately below the game before touch controls');
 assert.ok(markup.includes('aria-label="Move north"'),'Touch controls need accessible labels');
 const styles=fs.readFileSync('styles.css','utf8');
 assert.match(styles,/\.rpg-game-card,\.rpg-code-card\{display:contents\}/);
