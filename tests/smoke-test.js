@@ -67,6 +67,6 @@ assert.match(elements.content.innerHTML, /return a \+ b/, 'plain return example 
 assert.match(appSource, /assert add_numbers\(2\.5, 1\.5\) == 4\.0/, 'decimal add_numbers test should be present in challenge definition');
 assert.match(elements.content.innerHTML, /Fix the running total/, 'debugging exercises should render in the challenge list');
 assert.match(elements.content.innerHTML, /Validate a price safely/, 'advanced debugging exercise should render in the challenge list');
-assert.match(appSource, /title:\"Fix the running total\"[\\s\\S]*?assert calculate_total\(\[3, 5, 2\]\) == 10/, 'early-return debugging exercise and tests should be present');
-assert.match(appSource, /title:\"Filter without skipping records\"/, 'list-mutation debugging exercise should be present');
+assert.match(appSource, /"title":"Fix the running total"[\s\S]*?assert calculate_total\(\[3, 5, 2\]\) == 10/, "early-return debugging exercise and tests should be present");
+assert.match(appSource, /"title":"Filter without skipping records"/, "list-mutation debugging exercise should be present");
 process.stdout.write('Startup smoke test passed: dashboard and all 8 navigation views rendered.\\n');
