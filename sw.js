@@ -1,4 +1,4 @@
-const CACHE_NAME = 'python-academy-v13';
+const CACHE_NAME = 'python-academy-v14';
 const APP_FILES = [
   './',
   './index.html',
