@@ -1,0 +1,25 @@
+name: Inspect original CraftPix archive
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and list character assets
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+          mkdir -p /tmp/craftpix
+          7z x -y free-top-down-roguelike-game-kit-pixel-art.rar -o/tmp/craftpix >/tmp/extract.log
+          cat /tmp/extract.log
+          echo '--- CHARACTER-RELATED FILES ---'
+          find /tmp/craftpix -type f | grep -Ei 'knight|warrior|hero|archer|ranger|wizard|mage|character|player' | sort
+          echo '--- IMAGE FILE COUNT ---'
+          find /tmp/craftpix -type f \( -iname '*.png' -o -iname '*.webp' \) | wc -l
+          echo '--- DIRECTORY OVERVIEW ---'
+          find /tmp/craftpix -maxdepth 3 -type d | sort | head -100
