@@ -58,7 +58,8 @@ for (const page of navPages) {
 assert.match(elements.content.innerHTML, /Progress|awards/i);
 const challengeButton = nav.find(item => item.dataset.page === 'challenges');
 challengeButton.onclick();
-assert.match(elements.content.innerHTML, /What the tests check/, 'beginner return-value explanation should render');
+assert.match(elements.content.innerHTML, /Both versions pass the same tests/, 'semicolon explanation should render');
+assert.doesNotMatch(elements.content.innerHTML, /<\/div>\}/, 'challenge view should not contain a stray template brace');
 assert.match(elements.content.innerHTML, /Semicolon or no semicolon\?/, 'semicolon explanation should render');
 assert.match(elements.content.innerHTML, /return a \+ b;/, 'semicolon example should render');
 assert.match(elements.content.innerHTML, /return a \+ b/, 'plain return example should render');
