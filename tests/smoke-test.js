@@ -57,6 +57,14 @@ for (const page of navPages) {
 }
 
 assert.match(elements.content.innerHTML, /Progress|awards/i);
+const projectsButton = nav.find(item => item.dataset.page === 'projects');
+projectsButton.onclick();
+assert.match(elements.content.innerHTML, /Expense Analyzer/, 'Expense Analyzer project should be listed');
+assert.match(elements.content.innerHTML, /Open Expense Analyzer course/, 'Expense Analyzer interactive course should be linked from projects');
+assert.match(appSource, /Import transaction CSV data/, 'Expense Analyzer course checkpoints should be present');
+assert.match(appSource, /function expenseProjectPage\\(/, 'Expense Analyzer course view should be defined');
+assert.match(appSource, /function runExpenseProjectStage\\(/, 'Expense Analyzer test runner should be defined');
+assert.match(appSource, /projectCourseDone\\[2\\]/, 'Expense Analyzer progress should use a separate project key');
 const challengeButton = nav.find(item => item.dataset.page === 'challenges');
 challengeButton.onclick();
 assert.match(elements.content.innerHTML, /Both versions pass the same tests/, 'semicolon explanation should render');
