@@ -80,7 +80,7 @@ assert.ok(!markup.includes('data-dir'),'Player movement must be controlled by Py
 assert.ok(!rpg.includes(',sample:'),'Levels must not contain prefilled solution code');
 assert.ok(rpg.includes('$("rpg-editor").value=""'),'Every level must start with an empty editor');
 assert.ok(!rpg.slice(0,rpg.indexOf('name:"Repeating Hall"')).includes('for step in range'),'First level must not require loops before they are taught');
-assert.ok(rpg.includes('for step in range(9)'),'Second level must introduce range() loops');
+assert.ok(rpg.includes('for step in range(3)'),'Second level lesson must demonstrate a range() loop');
 assert.ok(rpg.includes('#E##########'),'Second level exit must sit at the end of the narrow wall-guided corridor');
 assert.ok(rpg.includes('##########.#'),'Second level vertical turns must be bounded by walls');
 assert.ok(rpg.includes('The walls form one continuous corridor'),'Second level hint should guide without revealing the route');
