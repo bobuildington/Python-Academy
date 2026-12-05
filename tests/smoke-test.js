@@ -33,7 +33,10 @@ assert.match(rpg,/await new Promise\(resolve=>setTimeout\(resolve,MOVE_INTERVAL_
 assert.match(rpg,/Always render a high-contrast stone block/);
 assert.match(rpg,/id=\"rpg-speed\"/);
 assert.match(rpg,/speedMultiplier===1\?2:1/);
-assert.match(rpg,/requiresLoop:true/);\nassert.match(rpg,/requiresKeyLogic:true/);\nassert.match(rpg,/function codeBlockContains/);\nassert.match(rpg,/put the escape movement inside the if has_key: block/);
+assert.match(rpg,/requiresLoop:true/);
+assert.match(rpg,/requiresKeyLogic:true/);
+assert.match(rpg,/function codeBlockContains/);
+assert.match(rpg,/put the escape movement inside the if has_key: block/);
 assert.match(rpg,/requiresLogicData:true/);
 assert.match(rpg,/function explainPythonFailure/);
 assert.match(rpg,/IndentationError/);
