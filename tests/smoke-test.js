@@ -5,9 +5,10 @@ const app=fs.readFileSync('app.js','utf8');
 const rpg=fs.readFileSync('rpg.js','utf8');
 const html=fs.readFileSync('index.html','utf8');
 const sw=fs.readFileSync('sw.js','utf8');
+const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v19/);
+assert.match(sw,/python-academy-v20/);
 assert.match(sw,/rpg\.js/);
 for(const text of ['First Steps','Repeating Hall','The Gatekeeper','Message in a Bottle','The Switchback','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
   assert.ok(rpg.includes(text),'Missing RPG feature: '+text);
