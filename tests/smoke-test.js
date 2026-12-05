@@ -8,7 +8,7 @@ const sw=fs.readFileSync('sw.js','utf8');
 const credits=fs.readFileSync('ASSET-CREDITS.md','utf8');
 assert.match(html,/rpg\.js/);
 assert.match(html,/python-runner\.js/);
-assert.match(sw,/python-academy-v25/);
+assert.match(sw,/python-academy-v26/);
 assert.match(sw,/rpg\.js/);
 for(const asset of ['floor.png','wall.png','hero-down-idle.png','hero-down-walk.png','hero-side-idle.png','hero-side-walk.png','hero-up-idle.png','hero-up-walk.png']) assert.ok(fs.existsSync('assets/game-sprites/'+asset),'Missing game sprite '+asset);
 assert.match(credits,/CraftPix/);
@@ -30,7 +30,6 @@ assert.match(rpg,/SyntaxError/);
 assert.match(rpg,/Route tip: the hero cannot pass through walls/);
 assert.match(rpg,/Change the words inside the quotes/);
 assert.match(rpg,/Logic & Data Boss/);
-assert.match(rpg,/route_to_key/);
 assert.match(rpg,/if\s+has_key/);
 assert.match(rpg,/curriculumVersion:3/);
 for(const text of ['First Steps','Repeating Hall','Foundations Boss','The Gatekeeper','Message in a Bottle','The Switchback','Logic & Data Boss','The Final Trial','PythonRunner.run','__QUEST_MOVE__','range(5)','pythonAcademyRpg','rpg-level-btn']) {
@@ -39,7 +38,6 @@ for(const text of ['First Steps','Repeating Hall','Foundations Boss','The Gateke
 assert.match(app,/function expenseProjectPage\(\)/);
 assert.match(app,/function runCodingTests\(/);
 assert.ok(!rpg.includes('global has_key'),'Python collect() must not claim the key was picked up before the game validates its location');
-assert.match(rpg,/collect\(\)\\nhas_key = True/);
 const els={};
 function el(id){
   if(!els[id]) els[id]={
@@ -79,15 +77,20 @@ assert.ok(markup.indexOf('class="rpg-scene-wrap"')<markup.indexOf('class="rpg-ac
 assert.ok(markup.indexOf('class="rpg-actions"')<markup.indexOf('id="rpg-editor"'),'Run controls must be positioned before the editor in the play flow');
 assert.ok(!markup.includes('rpg-mobile-controls'),'Gameplay must not expose directional touch controls');
 assert.ok(!markup.includes('data-dir'),'Player movement must be controlled by Python code only');
-assert.ok(rpg.includes('move("north")\\nmove("north")\\nmove("east")'),'First level must start with individual movement commands');
+assert.ok(!rpg.includes(',sample:'),'Levels must not contain prefilled solution code');
+assert.ok(rpg.includes('$("rpg-editor").value=""'),'Every level must start with an empty editor');
 assert.ok(!rpg.slice(0,rpg.indexOf('name:"Repeating Hall"')).includes('for step in range'),'First level must not require loops before they are taught');
 assert.ok(rpg.includes('for step in range(9)'),'Second level must introduce range() loops');
+assert.ok(rpg.includes('#E##########'),'Second level exit must sit at the end of the narrow wall-guided corridor');
+assert.ok(rpg.includes('##########.#'),'Second level vertical turns must be bounded by walls');
+assert.ok(rpg.includes('The walls form one continuous corridor'),'Second level hint should guide without revealing the route');
 const styles=fs.readFileSync('styles.css','utf8');
 assert.match(styles,/\.rpg-game-card,\.rpg-code-card\{display:contents\}/);
 assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bottom\)\)/);
 
   assert.equal(el('rpg-name').textContent,'First Steps');
-  assert.ok(el('rpg-editor').value.includes('move'));
+  assert.equal(el('rpg-editor').value,'','The editor should start empty');
+  el('rpg-editor').value=route.map(dir=>'move("'+dir+'")').join('\\n');
   await el('rpg-run').listeners.click();
   const progress=JSON.parse(storage.pythonAcademyRpg);
   assert.deepEqual(Array.from(progress.completed),[0]);
