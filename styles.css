@@ -124,3 +124,36 @@ body{background:#111b1d;color:#e9e6d9;font-family:Inter,system-ui,sans-serif}.si
 
 /* Playback speed control */
 .rpg-speed{border:1px solid #d7c58a66;border-radius:7px;padding:10px 12px;background:#273b35;color:#e6d39b;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer}.rpg-speed[aria-pressed="true"]{background:#66552e;border-color:#e9c77b;color:#fff0bd}@media(max-width:560px){.rpg-speed{flex:0 0 auto;padding:9px 10px;min-height:49px;font-size:11px}.rpg-actions{gap:6px}.rpg-run{flex:1.1}.rpg-reset{flex:1}}
+
+
+/* Responsive display controls for the Python Quest */
+.rpg-top-actions{display:flex;align-items:center;gap:9px}
+.rpg-settings-toggle,.rpg-settings-close{border:1px solid #d7c58a66;border-radius:8px;background:#273b35;color:#f0dfb5;padding:9px 12px;font-size:12px;font-weight:800;min-height:42px;cursor:pointer}
+.rpg-settings{max-width:1280px;margin:12px auto;padding:16px;border:1px solid #d7c58a66;border-radius:11px;background:#1c302b;display:grid;grid-template-columns:1fr 1fr;gap:12px;box-shadow:0 10px 28px #0004}
+.rpg-settings[hidden]{display:none}
+.rpg-settings-heading{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.rpg-settings-heading b,.rpg-settings-heading small{display:block}
+.rpg-settings-heading b{font:700 16px Georgia;color:#f0dfb5}
+.rpg-settings-heading small,.rpg-settings>p{font-size:11px;color:#aebdaf;margin-top:4px}
+.rpg-settings label{display:grid;gap:6px;color:#e4d6ad;font-size:12px;font-weight:700}
+.rpg-settings select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #738575;border-radius:7px;background:#142521;color:#f3ead4;font:inherit}
+.rpg-settings>p{grid-column:1/-1;margin:0}
+.rpg-scene-wrap{overflow-x:auto;overscroll-behavior-x:contain}
+.rpg-shell[data-game-view="large"] .rpg-scene-wrap canvas{width:112%;max-width:none}
+.rpg-shell[data-game-view="extra"] .rpg-scene-wrap canvas{width:128%;max-width:none}
+.rpg-shell[data-text-size="large"] .rpg-hero p,.rpg-shell[data-text-size="large"] .rpg-level-head p,.rpg-shell[data-text-size="large"] .rpg-brief p,.rpg-shell[data-text-size="large"] .rpg-tip,.rpg-shell[data-text-size="large"] .rpg-hint,.rpg-shell[data-text-size="large"] .rpg-teacher p,.rpg-shell[data-text-size="large"] .rpg-output-wrap pre{font-size:1.15em}
+.rpg-shell[data-text-size="large"] .rpg-level-btn b,.rpg-shell[data-text-size="large"] .rpg-level-btn small,.rpg-shell[data-text-size="large"] .rpg-editor-label,.rpg-shell[data-text-size="large"] .rpg-actions button{font-size:1.12em}
+.rpg-shell[data-text-size="extra"] .rpg-hero p,.rpg-shell[data-text-size="extra"] .rpg-level-head p,.rpg-shell[data-text-size="extra"] .rpg-brief p,.rpg-shell[data-text-size="extra"] .rpg-tip,.rpg-shell[data-text-size="extra"] .rpg-hint,.rpg-shell[data-text-size="extra"] .rpg-teacher p,.rpg-shell[data-text-size="extra"] .rpg-output-wrap pre{font-size:1.3em}
+.rpg-shell[data-text-size="extra"] .rpg-level-btn b,.rpg-shell[data-text-size="extra"] .rpg-level-btn small,.rpg-shell[data-text-size="extra"] .rpg-editor-label,.rpg-shell[data-text-size="extra"] .rpg-actions button{font-size:1.25em}
+@media(max-width:560px){
+ .rpg-top-actions{gap:6px}.rpg-settings-toggle{padding:8px 9px;font-size:12px}
+ .rpg-settings{margin:8px 0;padding:13px;gap:10px}
+ .rpg-settings label{font-size:13px}
+ .rpg-settings select{font-size:14px}
+ .rpg-shell .rpg-scene-wrap canvas{width:112%;max-width:none}
+ .rpg-shell[data-game-view="fit"] .rpg-scene-wrap canvas{width:100%}
+ .rpg-shell[data-game-view="extra"] .rpg-scene-wrap canvas{width:130%}
+ .rpg-shell[data-text-size="standard"] .rpg-brief p,.rpg-shell[data-text-size="standard"] .rpg-tip,.rpg-shell[data-text-size="standard"] .rpg-hint{font-size:12px}
+ .rpg-shell[data-text-size="large"] .rpg-brief p,.rpg-shell[data-text-size="large"] .rpg-tip,.rpg-shell[data-text-size="large"] .rpg-hint{font-size:13px}
+ .rpg-shell[data-text-size="extra"] .rpg-brief p,.rpg-shell[data-text-size="extra"] .rpg-tip,.rpg-shell[data-text-size="extra"] .rpg-hint{font-size:14px;line-height:1.7}
+}
