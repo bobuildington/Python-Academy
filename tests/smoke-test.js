@@ -150,6 +150,7 @@ assert.match(styles,/position:sticky;bottom:calc\(7px \+ env\(safe-area-inset-bo
   assert.equal(progress.gold,25);
   assert.match(el('rpg-status').textContent,/LEVEL CLEARED/);
   assert.match(el('rpg-total').textContent,/1 \/ 8 levels/);
+  el('rpg-lab-panel').hidden=true; // The browser applies the markup's hidden attribute.
   el('rpg-lab-toggle').listeners.click();
   assert.equal(el('rpg-lab-panel').hidden,false,'Practice lab should open independently');
   el('rpg-lab-editor').value='print("sandbox")';
